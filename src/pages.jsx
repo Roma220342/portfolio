@@ -1,7 +1,7 @@
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {motion} from 'motion/react';
 import {animate} from 'motion';
-import {SITE, CASES, ORDER, MORE, AI} from './content.js';
+import {SITE, CASES, ORDER, MORE} from './content.js';
 import {Cover, Media, Phone, Desk, calm} from './media.jsx';
 import {Icon} from './icons.jsx';
 import {Run} from './Run.jsx';
@@ -42,6 +42,7 @@ const Foot = ({about}) => (
   <footer className="foot wrap" id="contact">
     <h2>Write to me</h2>
     {about && <p className="lead">{about}</p>}
+    {about && <p className="used">{SITE.tools}</p>}
     <div className="links">
       <a className="pill main press" href={`mailto:${SITE.email}`}>{Icon.mail}{SITE.email}</a>
     </div>
@@ -69,12 +70,6 @@ export function Home({from, homeY, scrollTo}) {
     <section className="work wrap" aria-labelledby="work-h">
       <h2 id="work-h">Work</h2>
       <div className="grid">{ORDER.map((s, i) => <Appear key={s} className={i ? 'cell' : 'cell big'} still={!!from} d={i && (i - 1) % 2 * 0.05}><Card slug={s} big={!i} /></Appear>)}</div>
-    </section>
-    <section className="ai wrap" aria-labelledby="ai-h">
-      <h2 id="ai-h">{AI.title}</h2>
-      <p className="lead">{AI.note}</p>
-      <ul>{AI.items.map((it) => <li key={it.h}><h3>{it.h}</h3><p>{it.p}</p><a href={`#/${it.to}`}>See {CASES[it.to].title}</a></li>)}</ul>
-      <p className="tools">{AI.tools}</p>
     </section>
     <section className="more wrap" aria-labelledby="more-h">
       <h2 id="more-h">More work</h2>

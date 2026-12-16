@@ -10,20 +10,9 @@ export const SITE = {
   lead: 'I design apps, online stores and SaaS products. I use AI to build working prototypes, make illustrations and animate them.',
   experience: 'About 1.5 years of experience, at a design company and as a freelancer.',
   about: 'If people find your app, store or SaaS product hard to use, write to me and tell me where they get stuck.',
+  tools: 'Figma, Claude, ChatGPT, Higgsfield, Rive, Inkscape, Mobbin',
   email: 'diachuk20060@gmail.com',
   bridgeLanding: 'https://bridge-landing-delta.vercel.app', // put the Vercel URL here once the landing is deployed; the button shows up by itself
-};
-
-/* the block under the main work: what I do with AI, each line proved by a case */
-export const AI = {
-  title: 'AI in my work',
-  note: 'AI is one of my tools. It drafts and suggests, and I choose, reject and fix.',
-  items: [
-    {h: 'Working prototypes', p: 'I design straight in a working prototype with Claude and test it on a phone.', to: 'lady-di-bride'},
-    {h: 'Images and illustration', p: 'I generate drafts in ChatGPT, then fix and vectorize them by hand.', to: 'tile'},
-    {h: 'Motion', p: 'I rig and animate in Rive through Claude, and make video animation in Higgsfield.', to: 'bridge'},
-  ],
-  tools: 'Figma, Claude, ChatGPT, Higgsfield, Rive, Inkscape, Mobbin',
 };
 
 /* files that are videos (everything else is an image) */
@@ -205,7 +194,7 @@ export const CASES = {
     lead: 'A tile-matching mobile game with a flower theme.',
     kind: 'Client work, game design and art',
     figma: 'https://www.figma.com/design/BKJ8tK6QnKcQsgpxdrBQM8/Tile?node-id=0-1',
-    intro: ['Screens, art and game logic', 'The client gave the theme and a few style references. I designed every screen in Figma and drew the tiles, coins and items, starting from ChatGPT drafts. I also worked out the game logic, including stages, boosters and their prices, rewards and ad placement.'],
+    intro: ['Screens, art and game logic', 'The client gave the theme and a few style references. I designed every screen in Figma and drew the tiles, coins and items, starting from ChatGPT drafts and vectorizing them by hand. I also worked out the game logic, including stages, boosters and their prices, rewards and ad placement.'],
     facts: [['My role', 'Game logic, screens and art'], ['Tools', 'Figma, ChatGPT']],
     after: [
       {h: 'One level, start to finish', p: 'Match three, keep the tray from filling up, and use a way out when you’re stuck.', m: {promo: 'tile'}},
