@@ -113,6 +113,7 @@ p{color:var(--mute);text-wrap:pretty}
 /* footer */
 .foot{padding:var(--sec) 0 clamp(40px,6vh,64px)}
 .foot h2{font-size:clamp(40px,6vw,84px);letter-spacing:-.03em;line-height:1.04}
+.foot .lead{max-width:34em;margin-top:clamp(20px,2.4vw,28px)}
 .foot .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(28px,3vw,40px)}
 .pill{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--water);font-size:17px;font-weight:600;text-decoration:none}
 /* one main button on a screen: the live product, or the email in the footer */

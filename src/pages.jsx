@@ -38,9 +38,10 @@ export function Card({slug, big, label}) {
   );
 }
 
-const Foot = () => (
+const Foot = ({about}) => (
   <footer className="foot wrap" id="contact">
     <h2>Write to me</h2>
+    {about && <p className="lead">{about}</p>}
     <div className="links">
       <a className="pill main press" href={`mailto:${SITE.email}`}>{Icon.mail}{SITE.email}</a>
     </div>
@@ -72,8 +73,7 @@ export function Home({from, homeY, scrollTo}) {
       <h2 id="more-h">More work</h2>
       <div className="grid three">{MORE.map((s, i) => <Appear key={s} className="cell" still={!!from} d={i % 3 * 0.04}><Card slug={s} /></Appear>)}</div>
     </section>
-    <Appear as="section" className="block wrap"><h2>About me</h2><p className="lead">{SITE.about}</p></Appear>
-    <Foot />
+    <Foot about={SITE.about} />
   </>;
 }
 
