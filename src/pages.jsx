@@ -43,9 +43,8 @@ const Foot = () => (
     <h2>Write to me</h2>
     <div className="links">
       <a className="pill main press" href={`mailto:${SITE.email}`}>{Icon.mail}{SITE.email}</a>
-      <a className="pill press" href={SITE.github} target="_blank" rel="noopener">{Icon.gh}GitHub</a>
     </div>
-    <div className="fine"><span>© 2026 {SITE.name}</span><span>Designed and coded by me</span></div>
+    <div className="fine"><span>© 2026 {SITE.name}</span><span>Designed by me, built with Claude</span></div>
   </footer>
 );
 
@@ -73,6 +72,7 @@ export function Home({from, homeY, scrollTo}) {
       <h2 id="more-h">More work</h2>
       <div className="grid three">{MORE.map((s, i) => <Appear key={s} className="cell" still={!!from} d={i % 3 * 0.04}><Card slug={s} /></Appear>)}</div>
     </section>
+    <Appear as="section" className="block wrap"><h2>About me</h2><p className="lead">{SITE.about}</p></Appear>
     <Foot />
   </>;
 }
@@ -154,9 +154,8 @@ export function Case({slug, scrollTo}) {
       </motion.div>
     </section>
 
+    {c.intro && <Appear as="section" className="statement wrap"><h2>{c.intro[0]}</h2><p className="lead">{c.intro[1]}</p>{c.tools && <p className="tools">{c.tools}</p>}</Appear>}
     {c.result && <Appear as="section" className="result wrap"><div className="n">{c.result.n}</div><h2>{c.result.h}</h2><p className="lead">{c.result.p}</p></Appear>}
-    {!c.result && c.intro && <Appear as="section" className="statement wrap"><h2>{c.intro[0]}</h2><p className="lead">{c.intro[1]}</p>{c.tools && <p className="tools">{c.tools}</p>}</Appear>}
-    {c.result && c.tools && <section className="statement wrap tight"><p className="tools">{c.tools}</p></section>}
 
     {c.steps && <Run steps={c.steps} />}
 

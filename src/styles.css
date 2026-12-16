@@ -241,7 +241,7 @@ p{color:var(--mute);text-wrap:pretty}
   .cov.is-one .phone{--ph:82cqh}
   .row,.row.solo,.row.wide{grid-template-columns:1fr;gap:48px;min-height:0;padding:88px 0 88px 40px;text-align:left;justify-items:start}
   .row .txt,.row:nth-child(odd of .row) .txt{order:0;justify-self:start;max-width:none}
-  .row .med,.row:nth-child(odd of .row) .med{justify-self:start;justify-content:flex-start}
+  .row .med,.row:not(.wide):nth-child(odd of .row) .med{justify-self:start;justify-content:flex-start} /* not .wide: shrunk to fit, a desktop window has no width of its own */
   .row.solo .txt,.row.wide .txt{padding:0;max-width:none;justify-self:start}
   .row.solo .txt p,.row.wide .txt p{margin-inline:0}
   .row.wide .med{justify-self:stretch;justify-content:center}
