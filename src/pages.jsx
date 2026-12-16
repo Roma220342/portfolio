@@ -1,7 +1,7 @@
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {motion} from 'motion/react';
 import {animate} from 'motion';
-import {SITE, CASES, ORDER, MORE} from './content.js';
+import {SITE, CASES, ORDER, MORE, AI} from './content.js';
 import {Cover, Media, Phone, Desk, calm} from './media.jsx';
 import {Icon} from './icons.jsx';
 import {Run} from './Run.jsx';
@@ -63,11 +63,18 @@ export function Home({from, homeY, scrollTo}) {
     <section className="intro wrap">
       <h1><Words text={SITE.title} /></h1>
       <Fade as="p" d={0.2} className="lead">{SITE.lead}</Fade>
+      <Fade as="p" d={0.26} className="experience">{SITE.experience}</Fade>
       <OtterPond />
     </section>
     <section className="work wrap" aria-labelledby="work-h">
       <h2 id="work-h">Work</h2>
       <div className="grid">{ORDER.map((s, i) => <Appear key={s} className={i ? 'cell' : 'cell big'} still={!!from} d={i && (i - 1) % 2 * 0.05}><Card slug={s} big={!i} /></Appear>)}</div>
+    </section>
+    <section className="ai wrap" aria-labelledby="ai-h">
+      <h2 id="ai-h">{AI.title}</h2>
+      <p className="lead">{AI.note}</p>
+      <ul>{AI.items.map((it) => <li key={it.h}><h3>{it.h}</h3><p>{it.p}</p><a href={`#/${it.to}`}>See {CASES[it.to].title}</a></li>)}</ul>
+      <p className="tools">{AI.tools}</p>
     </section>
     <section className="more wrap" aria-labelledby="more-h">
       <h2 id="more-h">More work</h2>
@@ -154,7 +161,7 @@ export function Case({slug, scrollTo}) {
       </motion.div>
     </section>
 
-    {c.intro && <Appear as="section" className="statement wrap"><h2>{c.intro[0]}</h2><p className="lead">{c.intro[1]}</p>{c.tools && <p className="tools">{c.tools}</p>}</Appear>}
+    {c.intro && <Appear as="section" className="statement wrap"><h2>{c.intro[0]}</h2><p className="lead">{c.intro[1]}</p>{c.facts && <dl className="facts">{c.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}</Appear>}
     {c.result && <Appear as="section" className="result wrap"><div className="n">{c.result.n}</div><h2>{c.result.h}</h2><p className="lead">{c.result.p}</p></Appear>}
 
     {c.steps && <Run steps={c.steps} />}
@@ -162,6 +169,7 @@ export function Case({slug, scrollTo}) {
     {(c.after || []).map((b) => (
       <Appear as="section" className="block wrap" key={b.h}>
         <h2>{b.h}</h2><p className="lead">{b.p}</p>
+        {b.rows && <dl className="facts wide">{b.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
         {b.link && <a className="pill main press live" href={b.link} target="_blank" rel="noopener">{b.linkLabel}{Icon.out}</a>}
         {b.m && <div className="figure"><Media m={b.m} alt={b.h} /></div>}
       </Appear>
