@@ -7,10 +7,11 @@
   --shade:0 22px 44px -22px rgba(15,20,40,.32); /* the one shadow under every screen, whatever its size */
   --out:cubic-bezier(.23,1,.32,1); --sheet:cubic-bezier(.32,.72,0,1);
   --r:36px;
-  --t-hero:clamp(46px,7.2vw,96px); --t-title:clamp(32px,3.7vw,54px); --t-card:clamp(22px,1.9vw,28px);
+  --t-hero:clamp(46px,7.2vw,96px); --t-section:clamp(42px,5vw,72px); --t-title:clamp(32px,3.7vw,54px); --t-card:clamp(26px,2.1vw,31px);
   --t-lead:clamp(20px,1.75vw,25px); --t-body:19px; --t-small:15px;
   --gut:clamp(24px,5vw,80px); --wrap:1240px;
-  --sec:clamp(120px,16vh,210px);
+  /* air in three steps: inside a card 28, between cases --gap, between sections --sec */
+  --gap:clamp(88px,9.45vw,144px); --sec:clamp(152px,20.5vh,240px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;-webkit-text-size-adjust:100%;scrollbar-color:#c9c9cf transparent}
@@ -54,8 +55,8 @@ p{color:var(--mute);text-wrap:pretty}
 .intro .lead{margin-top:clamp(20px,2.4vw,32px)}
 
 .work,.more{padding-top:var(--sec)}
-.work>h2,.more>h2{margin-bottom:clamp(36px,4.5vw,64px)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(64px,8vw,112px) clamp(24px,2.6vw,36px)}
+.work>h2,.more>h2{font-size:var(--t-section);line-height:1.04;letter-spacing:-.03em;margin-bottom:clamp(48px,5vw,72px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap) clamp(28px,3.2vw,48px)}
 .grid.three{grid-template-columns:repeat(3,1fr)}
 
 /* cards */
@@ -65,8 +66,8 @@ p{color:var(--mute);text-wrap:pretty}
 .cell.big{grid-column:1/-1}
 .card.big .media{aspect-ratio:16/9}
 .grid.three .media{aspect-ratio:1}
-.card .txt{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:26px;padding-inline:8px}
-.card p{margin-top:8px;font-size:17px;max-width:40ch}
+.card .txt{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:28px;padding-inline:8px}
+.card p{margin-top:10px;font-size:17px;max-width:40ch}
 .card .go{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill);display:grid;place-items:center;transition:background-color .25s ease,color .25s ease}
 .card .go svg{width:18px;height:18px;transition:transform .35s var(--out)}
 .cov>*{transition:transform .45s var(--out)}
@@ -76,17 +77,21 @@ p{color:var(--mute);text-wrap:pretty}
   .card:hover .go svg{transform:translateX(2px)}
 }
 
-/* cover: one calm background; screens sized from its height, with room on every side */
+/* cover: one calm background; screens sized from its height, at least a tenth of it free on every side */
 .cov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;container-type:size}
 .cov.is-one .phone{--ph:80cqh}
 .cov.is-pair .phones{display:flex;gap:4cqw;align-items:center}
-.cov.is-pair .phone{--ph:74cqh}
-.cov.is-pair .phone:nth-child(2){transform:translateY(5cqh)}
-.cov.is-duo .duo{display:flex;align-items:center;justify-content:center}
-.cov.is-duo .desk{width:60cqw;border-radius:clamp(10px,1.4cqw,18px)}
+.cov.is-pair .phone{--ph:min(74cqh,79cqw)}
+.cov.is-pair .phone:nth-child(1){transform:translateY(-2.5cqh)}
+.cov.is-pair .phone:nth-child(2){transform:translateY(2.5cqh)}
+/* the site leads, the phone stands at its lower right corner */
+.cov.is-duo{--u:min(1cqw,1.08cqh)}
+.cov.is-duo .duo{display:flex;align-items:flex-start;width:calc(var(--u)*80)}
+.cov.is-duo .desk{flex:none;width:calc(var(--u)*70);border-radius:clamp(10px,1.4cqw,18px)}
 .cov.is-duo .desk .bar{height:max(18px,2.4cqw)}
 .cov.is-duo .desk .bar i{width:max(7px,.8cqw);height:max(7px,.8cqw)}
-.cov.is-duo .phone{--ph:80cqh;margin-left:-7cqw;position:relative}
+.cov.is-duo .phone{--ph:calc(var(--u)*54);flex:none;margin:calc(var(--u)*13) 0 0 auto;position:relative}
+.cov.is-duo .desk{margin-right:calc(var(--u)*-30)}
 .cov.type{flex-direction:column;align-items:flex-start;justify-content:space-between;padding:clamp(28px,6cqw,64px)}
 .cov.type .chips{display:flex;flex-wrap:wrap;gap:8px}
 .cov.type em{font-style:normal;font-size:14px;font-weight:600;padding:9px 15px;border-radius:999px;background:#fff;color:var(--ink)}
@@ -126,7 +131,7 @@ p{color:var(--mute);text-wrap:pretty}
 .cover .links-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
 .hero-wrap{width:100%;margin-top:clamp(56px,8vh,88px)}
 .hero{position:relative;isolation:isolate;width:100%;aspect-ratio:16/10;max-height:84vh}
-.hero .cov.is-one .phone{--ph:84cqh}
+.hero .cov.is-one .phone{--ph:80cqh}
 
 .statement{padding-top:var(--sec);text-align:center;display:flex;flex-direction:column;align-items:center}
 .statement.tight{padding-top:0}
@@ -232,7 +237,7 @@ p{color:var(--mute);text-wrap:pretty}
   .grid,.grid.three{grid-template-columns:1fr}
   .card .media,.card.big .media,.grid.three .media{aspect-ratio:4/4.4}
   .cov.is-one .phone{--ph:82cqh}
-  .row,.row.solo,.row.wide{grid-template-columns:1fr;gap:40px;min-height:0;padding:64px 0 64px 40px;text-align:left;justify-items:start}
+  .row,.row.solo,.row.wide{grid-template-columns:1fr;gap:48px;min-height:0;padding:88px 0 88px 40px;text-align:left;justify-items:start}
   .row .txt,.row:nth-child(odd of .row) .txt{order:0;justify-self:start;max-width:none}
   .row .med,.row:nth-child(odd of .row) .med{justify-self:start;justify-content:flex-start}
   .row.solo .txt,.row.wide .txt{padding:0;max-width:none;justify-self:start}

@@ -120,7 +120,7 @@ export const CASES = {
     lead: 'A water tracker designed for a mass audience.',
     kind: 'My own product, designed in Figma',
     figma: 'https://www.figma.com/design/WZB0z9JJLFOoMdaiqJBcwG/Siply',
-    intro: ['Quick to understand, easy to use', 'Siply is my own project in the same category as WaterLlama. It is built for anyone who wants to drink more water, so every screen does one job and nothing extra.'],
+    intro: ['Quick to understand, easy to use', 'Siply is my own project in the same category as Waterllama. It is built for anyone who wants to drink more water, so every screen does one job and nothing extra.'],
     steps: [
       {h: 'Log a drink in one tap', p: 'Home shows how much you drank today. One button adds your usual cup, and the drop fills up.', m: {phone: 'siply/fill'}},
       {h: 'Cups and drinks', p: 'Pick your cup size or another drink: tea, coffee, juice. Each drink counts toward the goal.', m: {phone: 'siply/cups-flow'}},
@@ -129,7 +129,7 @@ export const CASES = {
       {h: 'Awards for the habit', p: 'Levels and awards for reaching the goal keep people coming back.', m: {phones: ['siply/done-flow', 'siply/awards-flow']}},
     ],
     after: [
-      {h: 'What’s next', p: 'A character, like the duck in Bridge, that reacts to how much you drink.'},
+      {h: 'What’s next', p: 'A character that reacts to how much you drink, like in Waterllama.'},
     ],
     tools: 'Figma, animated prototype',
     galleryTitle: 'More screens',
@@ -195,7 +195,7 @@ export const CASES = {
     lead: 'A water sorting puzzle game.',
     kind: 'Client work, game design and art',
     figma: 'https://www.figma.com/design/Zd0ROvFhvSUCE7J9Zmc5hi/Water-Match',
-    intro: ['Levels, mechanics and rewards', 'My first game for the same client, as game and product designer. I studied competitors and kept what works, then designed the levels, obstacles like freezing bottles and locked boxes, pouring, and a jar on the home screen that fills as you pass levels and turns into rewards.'],
+    intro: ['Levels, mechanics and rewards', 'My first game for this client, as game and product designer. I studied competitors and kept what works, then designed the levels, obstacles like freezing bottles and locked boxes, pouring, and a jar on the home screen that fills as you pass levels and turns into rewards.'],
     after: [
       {h: 'From a new level to the reward', p: 'Sort the bottles, meet new obstacles, shuffle when you’re stuck, then open the reward.', m: {promo: 'water-match'}},
     ],
