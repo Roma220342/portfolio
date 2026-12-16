@@ -1,0 +1,35 @@
+/* Before / After: a step switch on top, then two devices with their captions (BeforeAfter.jsx) */
+.cmp{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:20px;background:var(--bg);position:relative;padding-block:8px}
+
+/* steps: only as wide as their words, no track and no progress; the filled one is what both screens show */
+.cmp-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;list-style:none;margin:0;padding:0;max-width:100%}
+.cmp-steps button{min-height:44px;padding:0 18px;border-radius:999px;font-size:var(--t-small);font-weight:600;color:var(--mute);transition:background-color .3s var(--out),color .2s ease}
+.cmp-steps button[aria-current=step]{background:var(--ink);color:#fff}
+@media (hover:hover){.cmp-steps button:not([aria-current]):hover{background:var(--fill);color:var(--ink)}}
+
+.cmp-stage{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,5vw,80px);width:100%}
+.cmp-side{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.cmp-side figcaption{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;width:0;min-width:100%}
+/* plain labels, not pills: the switch is the only thing here that looks pressable */
+.cmp-side figcaption b{font-size:var(--t-small);font-weight:600;color:var(--ink)}
+.cmp-text{display:block;min-height:3em;color:var(--mute);font-size:15px;line-height:1.45;text-wrap:balance}
+.cmp-text>span{display:block}
+.cmp .cmp-side .phone{--ph:min(66vh,620px)}
+.cmp .phone>.scr,.cmp .desk .scr{background:#fff}
+.cmp .scr>.clip{transition:opacity .2s ease}
+.cmp.is-jump .scr>.clip{opacity:0;transition-duration:.14s}
+.cmp.is-desk .cmp-stage{gap:clamp(14px,1.8vw,28px)}
+.cmp.is-desk .cmp-side{flex:1;min-width:0}
+.row.wide .med .cmp .desk{width:100%}
+
+@media (max-width:900px){
+  .row.wide .med .cmp{margin-left:-40px;width:calc(100% + 40px)}
+  .row.wide:has(.cmp){grid-template-columns:minmax(0,1fr)}
+  .row.wide .med:has(.cmp){justify-self:stretch;min-width:0}
+  .cmp-stage{gap:10px;container-type:inline-size}
+  .cmp .cmp-side .phone{--ph:min(66svh,calc((100cqw - 10px)/2/.478))}
+  .cmp.is-desk .cmp-stage{flex-direction:column;align-items:stretch;gap:24px}
+  .cmp-text{font-size:13px;min-height:4.4em}
+  .cmp-steps{gap:2px}
+  .cmp-steps button{font-size:13px;padding:0 13px}
+}

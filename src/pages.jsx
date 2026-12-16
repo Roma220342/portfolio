@@ -1,0 +1,174 @@
+import {useEffect, useLayoutEffect, useRef, useState} from 'react';
+import {motion} from 'motion/react';
+import {animate} from 'motion';
+import {SITE, CASES, ORDER, MORE} from './content.js';
+import {Cover, Media, Phone, Desk, calm} from './media.jsx';
+import {Icon} from './icons.jsx';
+import {Run} from './Run.jsx';
+import {land, inFlight, EASE, SOFT} from './flip.js';
+import OtterPond from './OtterPond.jsx';
+
+const ALL = [...ORDER, ...MORE];
+
+/* appears once when it scrolls into view; `still` keeps it in place (a cover is about to fly into it) */
+const Appear = ({as = 'div', still, d = 0, children, ...rest}) => {
+  const M = motion[as];
+  return <M {...rest} initial={still ? false : {opacity: 0, y: 20}} whileInView={{opacity: 1, y: 0}} viewport={{once: true, amount: 0.15}}
+    transition={{duration: 0.45, ease: SOFT, delay: d}}>{children}</M>;
+};
+
+/* headline words rise from under a mask, one after another */
+const Words = ({text}) => text.split(' ').flatMap((w, i) => [
+  <span className="rise" key={i}><span style={{'--i': i}}>{w}</span></span>, ' ',
+]);
+const Fade = ({d = 0.15, className, children, as = 'div', ...rest}) => {
+  const M = motion[as];
+  return <M className={className} initial={{opacity: 0, y: 16}} animate={{opacity: 1, y: 0}} transition={{duration: 0.45, ease: SOFT, delay: d}} {...rest}>{children}</M>;
+};
+
+export function Card({slug, big, label}) {
+  const c = CASES[slug];
+  return (
+    <a className={`card press${big ? ' big' : ''}`} href={`#/${slug}`}>
+      {label}
+      <div className="media" data-cover={slug}><Cover c={c} /></div>
+      <div className="txt"><div><h3>{c.title}</h3><p>{c.card}</p></div><span className="go">{Icon.right}</span></div>
+    </a>
+  );
+}
+
+const Foot = () => (
+  <footer className="foot wrap" id="contact">
+    <h2>Write to me</h2>
+    <div className="links">
+      <a className="pill dark press" href={`mailto:${SITE.email}`}>{Icon.mail}{SITE.email}</a>
+      <a className="pill press" href={SITE.github} target="_blank" rel="noopener">{Icon.gh}GitHub</a>
+    </div>
+    <div className="fine"><span>© 2026 {SITE.name}</span><span>Designed and coded by me</span></div>
+  </footer>
+);
+
+export function Home({from, homeY, scrollTo}) {
+  useLayoutEffect(() => {
+    document.title = `${SITE.name}, ${SITE.title.toLowerCase()}`;
+    scrollTo(homeY);
+    if (from) land(document.querySelector(`[data-cover="${from}"]`));
+  }, []);
+  return <>
+    <header className="top"><div className="wrap">
+      <a className="mark" href="#/">{SITE.name}</a>
+      <a className="mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </div></header>
+    <section className="intro wrap">
+      <h1><Words text={SITE.title} /></h1>
+      <Fade as="p" d={0.2} className="lead">{SITE.lead}</Fade>
+      <OtterPond />
+    </section>
+    <section className="work wrap" aria-labelledby="work-h">
+      <h2 id="work-h">Work</h2>
+      <div className="grid">{ORDER.map((s, i) => <Appear key={s} className={i ? 'cell' : 'cell big'} still={!!from} d={i && (i - 1) % 2 * 0.05}><Card slug={s} big={!i} /></Appear>)}</div>
+    </section>
+    <section className="more wrap" aria-labelledby="more-h">
+      <h2 id="more-h">More work</h2>
+      <div className="grid three">{MORE.map((s, i) => <Appear key={s} className="cell" still={!!from} d={i % 3 * 0.04}><Card slug={s} /></Appear>)}</div>
+    </section>
+    <Foot />
+  </>;
+}
+
+/* screens in a sideways strip; a string is a phone screen, {desk, cap} a desktop screen with a caption */
+function Gallery({c}) {
+  const strip = useRef(null);
+  const anim = useRef(null), target = useRef(null);
+  const go = (dir) => { // to the next or previous screen; quick taps keep counting from where the last one was heading
+    const el = strip.current, pad = parseFloat(getComputedStyle(el).paddingLeft) || 0;
+    const xs = [...el.children].map((n) => n.offsetLeft - el.offsetLeft - pad);
+    const from = anim.current ? target.current : el.scrollLeft;
+    const now = xs.reduce((b, x, i) => (Math.abs(x - from) < Math.abs(xs[b] - from) ? i : b), 0);
+    const to = xs[Math.max(0, Math.min(xs.length - 1, now + dir))];
+    anim.current?.stop();
+    if (calm()) { anim.current = null; el.scrollLeft = to; return; }
+    el.style.scrollSnapType = 'none'; // snapping would fight the animation
+    target.current = to;
+    const a = animate(el.scrollLeft, to, {duration: 0.6, ease: EASE, onUpdate: (v) => { el.scrollLeft = v; }});
+    anim.current = a;
+    a.then(() => { if (anim.current === a) { anim.current = null; el.style.scrollSnapType = ''; } });
+  };
+  return (
+    <section className="gallery wrap" aria-label="Screens">
+      {c.galleryTitle && <Fade as="h2" className="gal-h">{c.galleryTitle}</Fade>}
+      <div className="strip" ref={strip} tabIndex={0}>
+        {c.gallery.map((g) => typeof g === 'string'
+          ? <Phone key={g} k={g} alt={`${c.title} screen`} />
+          : <figure key={g.desk} className="shot"><Desk k={g.desk} alt={g.cap} /><figcaption>{g.cap}</figcaption></figure>)}
+      </div>
+      <div className="gal-bar">
+        <p className="hint">Scroll sideways to see all screens</p>
+        <span className="gal-nav">
+          <button type="button" className="go press" aria-label="Previous screens" onClick={() => go(-1)}>{Icon.left}</button>
+          <button type="button" className="go press" aria-label="Next screens" onClick={() => go(1)}>{Icon.right}</button>
+        </span>
+      </div>
+    </section>
+  );
+}
+
+/* on a narrow screen the button would lie on the text, so it leaves on the way down and returns on the way up (styles.css) */
+function Back() {
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    let last = scrollY;
+    const on = () => {
+      const y = scrollY;
+      if (y < 120) setAway(false); else if (Math.abs(y - last) < 8) return; else setAway(y > last);
+      last = y;
+    };
+    addEventListener('scroll', on, {passive: true});
+    return () => removeEventListener('scroll', on);
+  }, []);
+  return <a className={`back press${away ? ' away' : ''}`} href="#/" aria-label="Back to all work">{Icon.left}</a>;
+}
+
+export function Case({slug, scrollTo}) {
+  const c = CASES[slug], next = ALL[(ALL.indexOf(slug) + 1) % ALL.length], hero = useRef(null);
+  const [flew] = useState(inFlight);
+  useLayoutEffect(() => {
+    document.title = `${c.title}, ${SITE.name}`;
+    scrollTo(0);
+    land(hero.current);
+  }, []);
+  return <>
+    <Back />
+    <section className="cover wrap">
+      <Fade as="p" d={0.05} className="kind">{c.kind}</Fade>
+      <h1><Words text={c.title} /></h1>
+      <Fade as="p" d={0.12} className="lead">{c.lead}</Fade>
+      {(c.link || c.figma) && <Fade d={0.18} className="links-row">
+        {c.link && <a className="pill press live" href={c.link} target="_blank" rel="noopener">{c.linkLabel || 'Open the live store'}{Icon.out}</a>}
+        {c.figma && <a className="pill press live" href={c.figma} target="_blank" rel="noopener">Open in Figma{Icon.out}</a>}
+      </Fade>}
+      <motion.div className="hero-wrap" initial={flew ? false : {opacity: 0, y: 20}} animate={{opacity: 1, y: 0}} transition={{duration: 0.5, ease: SOFT, delay: 0.12}}>
+        <div className="hero" ref={hero} data-hero><Cover c={c} hero /></div>
+      </motion.div>
+    </section>
+
+    {c.result && <Appear as="section" className="result wrap"><div className="n">{c.result.n}</div><h2>{c.result.h}</h2><p className="lead">{c.result.p}</p></Appear>}
+    {!c.result && c.intro && <Appear as="section" className="statement wrap"><h2>{c.intro[0]}</h2><p className="lead">{c.intro[1]}</p>{c.tools && <p className="tools">{c.tools}</p>}</Appear>}
+    {c.result && c.tools && <section className="statement wrap tight"><p className="tools">{c.tools}</p></section>}
+
+    {c.steps && <Run steps={c.steps} />}
+
+    {(c.after || []).map((b) => (
+      <Appear as="section" className="block wrap" key={b.h}>
+        <h2>{b.h}</h2><p className="lead">{b.p}</p>
+        {b.link && <a className="pill press live" href={b.link} target="_blank" rel="noopener">{b.linkLabel}{Icon.out}</a>}
+        {b.m && <div className="figure"><Media m={b.m} alt={b.h} /></div>}
+      </Appear>
+    ))}
+
+    {c.gallery && <Gallery c={c} />}
+
+    <Appear as="section" className="next wrap"><Card slug={next} big label={<p className="label">Next case</p>} /></Appear>
+    <Foot />
+  </>;
+}

@@ -1,0 +1,4 @@
+/* clips (Film.jsx): the video, the last picture that melts into the first one, and the finger */
+.scr>.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.scr>.veil{opacity:0}
+.cmp .scr>.clip{object-position:top}

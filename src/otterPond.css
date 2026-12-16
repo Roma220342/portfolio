@@ -1,0 +1,182 @@
+.otter-pond { margin-top: clamp(56px, 8vh, 96px); }
+
+.otter-pond-surface {
+  position: relative;
+  isolation: isolate;
+  height: clamp(325px, 45vw, 550px);
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.otter-pond-surface[data-armed="true"] { cursor: crosshair; }
+.otter-pond-surface:focus-visible { outline-offset: -3px; }
+.otter-pond figcaption { margin: .7rem .5rem 0; color: var(--mute); font-size: var(--t-small); }
+
+.otter-water,
+.otter-fluid,
+.otter-surface-grain,
+.otter-ripples,
+.pond-stones,
+.otter-reeds {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.otter-water, .otter-fluid { z-index: 0; }
+.pond-stones { z-index: 2; }
+.pond-food { z-index: 3; }
+.otter-position { z-index: 4; }
+.otter-ripples { z-index: 5; }
+.otter-surface-grain { z-index: 6; }
+.otter-reeds { z-index: 7; }
+.pond-fish-stone, .pond-tracks { z-index: 8; }
+.otter-position:focus-within, .otter-position:has(.pond-dialogue) { z-index: 9; }
+
+.pond-stone {
+  position: absolute;
+  height: auto;
+  translate: -50% -50%;
+}
+
+.otter-position {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.pond-otter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  padding: 0;
+  translate: -50% -50%;
+  touch-action: pan-y;
+  pointer-events: none;
+}
+
+.pond-otter svg { filter: blur(.34px); }
+.pond-otter svg > g { pointer-events: visiblePainted; }
+.otter-paw--front { opacity: .86; }
+.otter-paw--rear { opacity: .6; }
+.otter-tail { opacity: .68; }
+.otter-waterline { opacity: .7; }
+.otter--eating :is(.otter-waterline, .otter-water-glaze) { opacity: .36; }
+.pond-dialogue {
+  position: absolute;
+  bottom: 27px;
+  left: 0;
+  width: max-content;
+  max-width: 130px;
+  translate: -50% 0;
+  padding: 5px 9px;
+  border-radius: 10px;
+  background: #fafcf7;
+  box-shadow: 0 2px 6px #25465024;
+  color: #344950;
+  font-size: .75rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.pond-dialogue::after {
+  position: absolute;
+  bottom: -3px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  rotate: 45deg;
+  background: inherit;
+  content: '';
+}
+
+.otter-paw {
+  transform-box: fill-box;
+  transform-origin: 85% 25%;
+  animation: pond-paddle 1.65s ease-in-out infinite alternate;
+}
+
+.otter-paw--right { animation-delay: -.83s; }
+.otter-paw--rear { animation-direction: alternate-reverse; }
+[data-chasing="true"] .otter-paw { animation-duration: .47s; }
+[data-chasing="true"] .otter-paw--right { animation-delay: -.24s; }
+.otter--eating .otter-paw { animation: none; }
+
+.otter-tail {
+  transform-box: fill-box;
+  transform-origin: 90% 10%;
+  animation: pond-tail 1.85s ease-in-out infinite alternate;
+}
+
+.otter-belly { opacity: .25; transition: opacity .27s ease; }
+.otter--eating { transform-box: view-box; transform-origin: center; animation: pond-roll .34s ease-out; }
+.otter--eating .otter-belly { opacity: .95; }
+.otter-snack { animation: pond-nibble .28s ease-in-out infinite alternate; }
+[data-running="false"] :is(.otter-paw, .otter-tail, .otter-snack, .otter--eating) { animation-play-state: paused; }
+
+@keyframes pond-paddle {
+  from { transform: rotate(-17deg) translateY(-.75px); }
+  to { transform: rotate(24deg) translateY(1.35px); }
+}
+
+@keyframes pond-tail {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(15deg); }
+}
+
+@keyframes pond-roll {
+  0% { transform: rotate(-8deg); }
+  45% { transform: scaleX(.7) rotate(7deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes pond-nibble { to { transform: translateY(-.55px); } }
+
+.pond-food, .pond-fish-ghost {
+  position: absolute;
+  translate: -50% -50%;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px #263c32a6);
+}
+
+.pond-food svg { display: block; }
+.pond-fish-ghost { position: fixed; top: 0; left: 0; z-index: 20; }
+
+.pond-fish-stone, .pond-tracks {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pond-fish-stone { left: 15%; top: 37%; cursor: grab; touch-action: none; }
+.pond-fish-stone:active { cursor: grabbing; }
+.pond-fish-stone svg { filter: drop-shadow(0 1px 1px #35596c80); rotate: -15deg; }
+.pond-fish-stone:is(:hover, [aria-pressed="true"]) svg { filter: drop-shadow(0 0 4px #fff0ad); scale: 1.14; }
+.pond-tracks { left: 90%; top: 74%; color: #4d5d4e; }
+.pond-tracks svg { rotate: -19deg; filter: drop-shadow(0 0 1px #f3f1d2); }
+.pond-tracks:hover { color: #2c463d; }
+.pond-tracks:disabled { cursor: default; opacity: .4; }
+
+@media (max-width: 600px) {
+  .otter-pond-surface { height: clamp(272px, 77vw, 365px); }
+  .otter-pond figcaption { margin-inline: 0; }
+  .pond-otter, .pond-otter svg { width: 73px; height: 73px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otter-pond :is(.otter-paw, .otter-tail, .otter-snack, .otter--eating) { animation: none; }
+}
