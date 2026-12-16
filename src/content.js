@@ -6,8 +6,8 @@
    Paths have no extension: videos are .mp4 with a .jpg poster, stills are .webp. */
 export const SITE = {
   name: 'Roman Diachuk',
-  title: 'Product designer who works with AI',
-  lead: 'I design apps, online stores and SaaS products so people can buy, order and set things up without asking for help. With AI I prototype, draw images and animate them. On ShoeStore, order conversion rose 10% in the month after launch.',
+  title: 'Product designer',
+  lead: 'I design apps, online stores and SaaS products. AI is part of how I work, from the first prototype to the animation.',
   about: 'I have about 1.5 years of product design experience, at a design company and as a freelancer. Write to me if you have an app, an online store or a SaaS product that people find hard to use.',
   email: 'diachuk20060@gmail.com',
   bridgeLanding: 'https://bridge-landing-delta.vercel.app', // put the Vercel URL here once the landing is deployed; the button shows up by itself
