@@ -3,7 +3,8 @@
 
 :root{
   --bg:#fff; --fill:#f3f3f5; --fill-2:#e7e7eb; --ink:#1b1c1e; --mute:#6b6b72; --soft:#a1a1a8;
-  --accent:#2a4eef;
+  --accent:#1c6280; /* the pond's deep water */
+  --shade:0 22px 44px -22px rgba(15,20,40,.32); /* the one shadow under every screen, whatever its size */
   --out:cubic-bezier(.23,1,.32,1); --sheet:cubic-bezier(.32,.72,0,1);
   --r:36px;
   --t-hero:clamp(46px,7.2vw,96px); --t-title:clamp(32px,3.7vw,54px); --t-card:clamp(22px,1.9vw,28px);
@@ -59,7 +60,7 @@ p{color:var(--mute);text-wrap:pretty}
 
 /* cards */
 .card{display:block;text-decoration:none;color:inherit}
-.card .media{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.7;background:var(--fill)}
+.card .media{position:relative;isolation:isolate;aspect-ratio:4/3.7} /* its backdrop is Shore.jsx */
 .cell{min-width:0}
 .cell.big{grid-column:1/-1}
 .card.big .media{aspect-ratio:16/9}
@@ -79,7 +80,7 @@ p{color:var(--mute);text-wrap:pretty}
 }
 
 /* cover: one calm background; screens sized from its height, with room on every side */
-.cov{position:absolute;inset:0;background:var(--fill);display:flex;align-items:center;justify-content:center;container-type:size}
+.cov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;container-type:size}
 .cov.is-one .phone{--ph:80cqh}
 .cov.is-pair .phones{display:flex;gap:4cqw;align-items:center}
 .cov.is-pair .phone{--ph:74cqh}
@@ -96,10 +97,10 @@ p{color:var(--mute);text-wrap:pretty}
 
 /* devices: a phone is sized by its height (--ph), so it never fills the screen */
 .phone{--ph:min(76vh,680px);height:var(--ph);width:fit-content;padding:calc(var(--ph)*.015);border-radius:calc(var(--ph)*.072);background:#1b1c1e;
-  box-shadow:0 0 0 1px #3a3b3f inset,0 calc(var(--ph)*.05) calc(var(--ph)*.1) calc(var(--ph)*-.05) rgba(15,20,40,.35)}
+  box-shadow:0 0 0 1px #3a3b3f inset,var(--shade)}
 .phone>.scr{position:relative;height:100%;aspect-ratio:var(--ar,.458);border-radius:calc(var(--ph)*.058);overflow:hidden;background:#000}
 .scr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.desk{width:100%;border-radius:20px;overflow:hidden;background:var(--fill);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 30px 60px -36px rgba(15,20,40,.35)}
+.desk{width:100%;border-radius:20px;overflow:hidden;background:var(--fill);box-shadow:0 0 0 1px rgba(0,0,0,.06),var(--shade)}
 .desk .bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#ececef}
 .desk .bar i{width:11px;height:11px;border-radius:50%;background:#d6d6db}
 .desk .scr{position:relative;aspect-ratio:var(--ar,1.6)}
@@ -127,7 +128,7 @@ p{color:var(--mute);text-wrap:pretty}
 .cover .lead{margin:24px auto 0;max-width:32ch}
 .cover .links-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
 .hero-wrap{width:100%;margin-top:clamp(56px,8vh,88px)}
-.hero{position:relative;width:100%;aspect-ratio:16/10;max-height:84vh;border-radius:var(--r);overflow:hidden;background:var(--fill)}
+.hero{position:relative;isolation:isolate;width:100%;aspect-ratio:16/10;max-height:84vh}
 .hero .cov.is-one .phone{--ph:84cqh}
 
 .statement{padding-top:var(--sec);text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -142,11 +143,11 @@ p{color:var(--mute);text-wrap:pretty}
 /* the route: rows joined by a drawn arrow */
 .run{position:relative;padding-top:clamp(72px,10vh,128px)}
 .run>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.run .path{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round}
-.run .ghost{fill:none;stroke:var(--fill-2);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:2 10}
-.run .tip{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.run .node{fill:#fff;stroke:var(--fill-2);stroke-width:2.5;transition:fill .35s ease,stroke .35s ease}
-.run .node.on{fill:var(--accent);stroke:var(--accent)}
+.run .path{fill:none;stroke:url(#water-ink);stroke-width:5;stroke-linecap:round}
+.run .ghost{fill:none;stroke:#c9dbe1;stroke-width:3;stroke-linecap:round;stroke-dasharray:1 11}
+.run .tip{fill:none;stroke:url(#water-ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.run .node{fill:#fff;stroke:#c9dbe1;stroke-width:2.5;transition:fill .35s ease,stroke .35s ease}
+.run .node.on{fill:url(#water-ink);stroke:url(#water-ink)}
 .row{position:relative;min-height:min(100vh,940px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(80px,12vw,200px);align-items:center;padding-block:clamp(56px,9vh,112px)}
 .row .txt{max-width:440px;justify-self:end}
 .row .med{justify-self:start}

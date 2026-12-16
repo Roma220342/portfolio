@@ -3,7 +3,9 @@
 .otter-pond-surface {
   position: relative;
   isolation: isolate;
-  height: clamp(325px, 45vw, 550px);
+  --pond-h: clamp(325px, 45vw, 550px);
+  height: var(--pond-h);
+  margin-inline: calc(var(--pond-h) * -.0865); /* the soft edge takes this much, so the visible water lines up with the text */
   overflow: hidden;
   cursor: pointer;
   touch-action: pan-y;
@@ -172,7 +174,7 @@
 .pond-tracks:disabled { cursor: default; opacity: .4; }
 
 @media (max-width: 600px) {
-  .otter-pond-surface { height: clamp(272px, 77vw, 365px); }
+  .otter-pond-surface { --pond-h: clamp(272px, 77vw, 365px); }
   .otter-pond figcaption { margin-inline: 0; }
   .pond-otter, .pond-otter svg { width: 73px; height: 73px; }
 }

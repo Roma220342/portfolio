@@ -7,6 +7,8 @@ import {Icon} from './icons.jsx';
 import {Run} from './Run.jsx';
 import {land, inFlight, EASE, SOFT} from './flip.js';
 import OtterPond from './OtterPond.jsx';
+import {Shore, warm} from './Shore.jsx';
+import {FootShore} from './FootShore.jsx';
 
 const ALL = [...ORDER, ...MORE];
 
@@ -29,9 +31,9 @@ const Fade = ({d = 0.15, className, children, as = 'div', ...rest}) => {
 export function Card({slug, big, label}) {
   const c = CASES[slug];
   return (
-    <a className={`card press${big ? ' big' : ''}`} href={`#/${slug}`}>
+    <a className={`card press${big ? ' big' : ''}`} href={`#/${slug}`} onPointerDown={() => warm(c.shore)}>
       {label}
-      <div className="media" data-cover={slug}><Cover c={c} /></div>
+      <div className="media" data-cover={slug}><Cover c={c} /><Shore tint={c.shore} /></div>
       <div className="txt"><div><h3>{c.title}</h3><p>{c.card}</p></div><span className="go">{Icon.right}</span></div>
     </a>
   );
@@ -44,6 +46,7 @@ const Foot = () => (
       <a className="pill dark press" href={`mailto:${SITE.email}`}>{Icon.mail}{SITE.email}</a>
       <a className="pill press" href={SITE.github} target="_blank" rel="noopener">{Icon.gh}GitHub</a>
     </div>
+    <FootShore />
     <div className="fine"><span>© 2026 {SITE.name}</span><span>Designed and coded by me</span></div>
   </footer>
 );
@@ -148,7 +151,7 @@ export function Case({slug, scrollTo}) {
         {c.figma && <a className="pill press live" href={c.figma} target="_blank" rel="noopener">Open in Figma{Icon.out}</a>}
       </Fade>}
       <motion.div className="hero-wrap" initial={flew ? false : {opacity: 0, y: 20}} animate={{opacity: 1, y: 0}} transition={{duration: 0.5, ease: SOFT, delay: 0.12}}>
-        <div className="hero" ref={hero} data-hero><Cover c={c} hero /></div>
+        <div className="hero" ref={hero} data-hero><Cover c={c} hero /><Shore tint={c.shore} eager /></div>
       </motion.div>
     </section>
 

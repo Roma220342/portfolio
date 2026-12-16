@@ -1,6 +1,7 @@
 /* All site copy and media. To add a case: add an object to CASES and its slug to ORDER (main work) or MORE,
    put its files in public/media/<slug>/ (tools/media.sh), list videos in VIDEOS. See README.md.
-   cover: the media shown on the home card and at the top of the case (same element flies between them).
+   shore: the colour of the soft grainy backdrop behind the cover (Shore.jsx).
+  cover: the media shown on the home card and at the top of the case (same element flies between them).
    Media item: {promo:'case'} (promo.mp4 and promo-wide.mp4 from video/site-promos.sh), {phone:'case/file'}, {phones:[a,b]}, {desk:'case/file'}, {duo:[desk, phone]}, {type:true} (no screens yet).
    Paths have no extension: videos are .mp4 with a .jpg poster, stills are .webp. */
 export const SITE = {
@@ -28,6 +29,7 @@ export const CASES = {
   bridge: {
     title: 'Bridge',
     cover: {phone: 'bridge/onboarding'},
+    shore: [235, 226, 206],
     card: 'Plank timer app with a duck. Product, design, code and animation.',
     lead: 'A plank timer where a duck crosses a bridge while you hold.',
     kind: 'My own product, for iPhone',
@@ -54,6 +56,7 @@ export const CASES = {
   'lady-di-bride': {
     title: 'Lady Di Bride',
     cover: {phone: 'lady-di-bride/browse'},
+    shore: [241, 224, 220],
     card: 'Wholesale ordering app for a bridal dress brand.',
     lead: 'A wholesale app where bridal boutiques order many dresses in many sizes at once.',
     kind: 'Client work, iOS and Android',
@@ -80,6 +83,7 @@ export const CASES = {
   shoestore: {
     title: 'ShoeStore',
     cover: {duo: ['shoestore/desk', 'shoestore/new-home']},
+    shore: [219, 226, 230],
     card: 'Redesign of a live online store. Order conversion up 10%.',
     lead: 'A redesign of a live online shoe store, on desktop and mobile.',
     kind: 'Client work, live at shoestore.cv.ua',
@@ -111,6 +115,7 @@ export const CASES = {
   siply: {
     title: 'Siply',
     cover: {phone: 'siply/fill'},
+    shore: [207, 227, 236],
     card: 'Water tracker app for a mass audience.',
     lead: 'A water tracker designed for a mass audience.',
     kind: 'My own product, designed in Figma',
@@ -134,6 +139,7 @@ export const CASES = {
   'ai-chatbot-manager': {
     title: 'AI Chatbot Manager',
     cover: {desk: 'ai-chatbot-manager/tour'},
+    shore: [211, 228, 225],
     card: 'SaaS for setting up and running AI chatbots on websites.',
     lead: 'A SaaS product where businesses set up and run AI chatbots for their websites.',
     kind: 'Client work for a startup, web app',
@@ -167,6 +173,7 @@ export const CASES = {
   tile: {
     title: 'Tile',
     cover: {phone: 'tile/tour'},
+    shore: [217, 231, 208],
     card: 'Tile-matching mobile game with a flower theme.',
     lead: 'A tile-matching mobile game with a flower theme.',
     kind: 'Client work, game design and art',
@@ -183,6 +190,7 @@ export const CASES = {
   'water-match': {
     title: 'Water Match',
     cover: {phones: ['water-match/tour', 'water-match/reward']},
+    shore: [227, 218, 239],
     card: 'Water sorting puzzle game.',
     lead: 'A water sorting puzzle game.',
     kind: 'Client work, game design and art',
@@ -199,6 +207,7 @@ export const CASES = {
   velotracker: {
     title: 'VeloTracker',
     cover: {phone: 'velotracker/tour'},
+    shore: [234, 233, 207],
     card: 'University project. Cycling tracker, full stack.',
     lead: 'A cycling tracker for iOS and Android, built as a university project.',
     kind: 'University project, development',

@@ -4,6 +4,7 @@ import {Media} from './media.jsx';
 import {Icon} from './icons.jsx';
 import {BeforeAfter} from './BeforeAfter.jsx';
 import {SOFT} from './flip.js';
+import {inkTile} from './Shore.jsx';
 
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 const narrow = () => matchMedia('(max-width: 900px)').matches;
@@ -57,7 +58,7 @@ export function Run({steps}) {
       path.setAttribute('d', d); ghost.setAttribute('d', d);
       len = path.getTotalLength(); path.style.strokeDasharray = `${len} ${len}`;
       ys = Array.from({length: 401}, (_, k) => path.getPointAtLength(len * k / 400).y);
-      g.innerHTML = pts.map((q) => `<circle class="node" cx="${q[0]}" cy="${q[1]}" r="7"/>`).join('');
+      g.innerHTML = pts.map((q) => `<circle class="node" cx="${q[0]}" cy="${q[1]}" r="8"/>`).join('');
       nodes = [...g.children].map((el, k) => [el, pts[k][1]]);
     };
     const draw = () => {
@@ -81,7 +82,7 @@ export function Run({steps}) {
   }, [steps]);
   return (
     <section className="run wrap" ref={ref} aria-label="How it was made">
-      <svg aria-hidden="true"><path className="ghost" /><path className="path" /><path className="tip" d="M-8 -8 L2 0 L-8 8" /><g className="nodes" /></svg>
+      <svg aria-hidden="true"><defs><pattern id="water-ink" width="96" height="96" patternUnits="userSpaceOnUse"><image href={inkTile()} width="96" height="96" /></pattern></defs><path className="ghost" /><path className="path" /><path className="tip" d="M-8 -8 L2 0 L-8 8" /><g className="nodes" /></svg>
       {steps.map((s, i) => <Row key={i} s={s} />)}
     </section>
   );
