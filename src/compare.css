@@ -1,11 +1,13 @@
-/* Before / After: a step switch on top, then two devices with their captions (BeforeAfter.jsx) */
+/* Before / After: two devices with their captions, then the step switch under them (BeforeAfter.jsx) */
 .cmp{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:20px;background:var(--bg);position:relative;padding-block:8px}
 
-/* steps: only as wide as their words, no track and no progress; the filled one is what both screens show */
-.cmp-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;list-style:none;margin:0;padding:0;max-width:100%}
-.cmp-steps button{min-height:44px;padding:0 18px;border-radius:999px;font-size:var(--t-small);font-weight:600;color:var(--mute);transition:background-color .3s var(--out),color .2s ease}
-.cmp-steps button[aria-current=step]{background:var(--ink);color:#fff}
-@media (hover:hover){.cmp-steps button:not([aria-current]):hover{background:var(--fill);color:var(--ink)}}
+/* steps: quiet words under the screens, a drop of water under the one both screens show */
+.cmp-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;margin:0;padding:0;max-width:100%}
+.cmp-steps button{position:relative;min-width:44px;min-height:44px;padding:0 10px;font-size:14px;font-weight:500;color:var(--mute);transition:color .2s ease}
+.cmp-steps button::after{content:'';position:absolute;left:calc(50% - 3px);bottom:4px;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:0;transition:opacity .2s ease}
+.cmp-steps button[aria-current=step]{color:var(--ink);font-weight:600}
+.cmp-steps button[aria-current=step]::after{opacity:1}
+@media (hover:hover){.cmp-steps button:hover{color:var(--ink)}}
 
 .cmp-stage{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,5vw,80px);width:100%}
 .cmp-side{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px}
@@ -31,5 +33,4 @@
   .cmp.is-desk .cmp-stage{flex-direction:column;align-items:stretch;gap:24px}
   .cmp-text{font-size:13px;min-height:4.4em}
   .cmp-steps{gap:2px}
-  .cmp-steps button{font-size:13px;padding:0 13px}
 }

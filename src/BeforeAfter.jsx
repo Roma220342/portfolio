@@ -99,6 +99,10 @@ export function BeforeAfter({slug}) {
 
   return <div className={`cmp${desk ? ' is-desk' : ''}${jump ? ' is-jump' : ''}`} ref={root}>
     {data.desktop && <Seg cur={dev} set={(d) => { setDev(d); setI(0); }} opts={[['mobile', 'Mobile'], ['desktop', 'Desktop']]} />}
+    <div className="cmp-stage">
+      <Side side="before" label="Before" k={`${slug}/cmp-old-${desk ? 'd' : 'm'}`} desk={desk} text={set[i]?.was} refEl={before} />
+      <Side side="after" label="After" k={`${slug}/cmp-new-${desk ? 'd' : 'm'}`} desk={desk} text={set[i]?.now} refEl={after} />
+    </div>
     <ol className="cmp-steps" aria-label="Steps">
       {set.map((st, n) => <li key={dev + st.t}>
         <button type="button" className="press" aria-current={n === i ? 'step' : undefined} onClick={() => pick(n)}>
@@ -106,9 +110,5 @@ export function BeforeAfter({slug}) {
         </button>
       </li>)}
     </ol>
-    <div className="cmp-stage">
-      <Side side="before" label="Before" k={`${slug}/cmp-old-${desk ? 'd' : 'm'}`} desk={desk} text={set[i]?.was} refEl={before} />
-      <Side side="after" label="After" k={`${slug}/cmp-new-${desk ? 'd' : 'm'}`} desk={desk} text={set[i]?.now} refEl={after} />
-    </div>
   </div>;
 }

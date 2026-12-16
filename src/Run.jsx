@@ -25,7 +25,7 @@ function Row({s}) {
   const txt = (
     <Reveal className="txt">
       <h2>{s.h}</h2><p>{s.p}</p>
-      {s.link && <a className="pill press live" href={s.link} target="_blank" rel="noopener">{s.linkLabel}{Icon.out}</a>}
+      {s.link && <a className="pill main press live" href={s.link} target="_blank" rel="noopener">{s.linkLabel}{Icon.out}</a>}
       {s.list && <ol className="list">{s.list.map((t, n) => <li key={t}><span>{n + 1}</span>{t}</li>)}</ol>}
       {s.drop && <p className="drop">{Icon.drop}<span><b>Dropped:</b> {s.drop}</span></p>}
     </Reveal>

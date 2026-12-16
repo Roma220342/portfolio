@@ -88,7 +88,7 @@ export const CASES = {
     lead: 'A redesign of a live online shoe store, on desktop and mobile.',
     kind: 'Client work, live at shoestore.cv.ua',
     link: 'https://shoestore.cv.ua/',
-    figma: 'https://www.figma.com/design/CEERg8O677KOsPdZKbluwV/Shoe-Store?node-id=2-30783',
+    figma: 'https://www.figma.com/design/CEERg8O677KOsPdZKbluwV/Shoe-Store?node-id=1-4651',
     result: {n: '+10%', h: 'Order conversion after the redesign', p: 'Relative to the old design, one month after launch, from Horoshop analytics. A before and after comparison, not an A/B test.'},
     steps: [
       {h: 'Where people gave up', p: 'Navigation was hard and checkout confused people. After choosing cash on delivery, they were asked for a 100 UAH prepayment with no explanation. The look didn’t inspire trust either.', m: {phone: 'shoestore/old-cart'}},
@@ -143,7 +143,8 @@ export const CASES = {
     card: 'SaaS for setting up and running AI chatbots on websites.',
     lead: 'A SaaS product where businesses set up and run AI chatbots for their websites.',
     kind: 'Client work for a startup, web app',
-    figma: 'https://www.figma.com/design/uA8W9HnemP7QQ5plqMyt04/Untitled',
+    figma: 'https://www.figma.com/design/uA8W9HnemP7QQ5plqMyt04/AI-Chatbot-Manager?node-id=0-1',
+    siteMap: 'https://www.figma.com/board/xpk3A6BkOqRS70atwEVFx7/AICBM-Site-MAP?node-id=0-1',
     intro: ['From a rough idea to a full product', 'The startup came with a rough idea. I made the product decisions and the design end to end: the site map, every flow, all interactions and the logic between them, up to the finished screens.'],
     steps: [
       {h: 'A new product with no interface', p: 'The users are business owners, not engineers. They need to run chatbots on their sites without technical help.'},
@@ -177,7 +178,7 @@ export const CASES = {
     card: 'Tile-matching mobile game with a flower theme.',
     lead: 'A tile-matching mobile game with a flower theme.',
     kind: 'Client work, game design and art',
-    figma: 'https://www.figma.com/design/BKJ8tK6QnKcQsgpxdrBQM8/Tile',
+    figma: 'https://www.figma.com/design/BKJ8tK6QnKcQsgpxdrBQM8/Tile?node-id=0-1',
     intro: ['Screens, art and game logic', 'The client gave the theme and a few style references. I did the rest: every screen in Figma, all tiles, coins and items (drafted in ChatGPT, vectorized by hand), and the logic of how tiles are collected, how stages unlock, which boosters exist and what they cost, where ads go and what rewards you get.'],
     after: [
       {h: 'One level, start to finish', p: 'Match three, keep the tray from filling up, and use a way out when you’re stuck.', m: {promo: 'tile'}},
@@ -194,7 +195,7 @@ export const CASES = {
     card: 'Water sorting puzzle game.',
     lead: 'A water sorting puzzle game.',
     kind: 'Client work, game design and art',
-    figma: 'https://www.figma.com/design/Zd0ROvFhvSUCE7J9Zmc5hi/Water-Match',
+    figma: 'https://www.figma.com/design/Zd0ROvFhvSUCE7J9Zmc5hi/Water-Match?node-id=0-1',
     intro: ['Levels, mechanics and rewards', 'My first game for this client, as game and product designer. I studied competitors and kept what works, then designed the levels, obstacles like freezing bottles and locked boxes, pouring, and a jar on the home screen that fills as you pass levels and turns into rewards.'],
     after: [
       {h: 'From a new level to the reward', p: 'Sort the bottles, meet new obstacles, shuffle when you’re stuck, then open the reward.', m: {promo: 'water-match'}},
@@ -211,7 +212,7 @@ export const CASES = {
     card: 'University project. Cycling tracker, full stack.',
     lead: 'A cycling tracker for iOS and Android, built as a university project.',
     kind: 'University project, development',
-    figma: '', // add the file link here; the button shows up by itself
+    figma: 'https://www.figma.com/design/3kJzjCgTP5Sm7QbzfaYa6r/VeloTracker?node-id=0-1',
     intro: ['My first full app', 'I wrote it mostly by hand: a Flutter client, a Node.js and Express backend and a PostgreSQL database. It records rides and keeps their history. I show it as an example of development, not design.'],
     tools: 'Flutter, Node.js, Express, PostgreSQL',
     galleryTitle: 'More screens',

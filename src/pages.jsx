@@ -42,7 +42,7 @@ const Foot = () => (
   <footer className="foot wrap" id="contact">
     <h2>Write to me</h2>
     <div className="links">
-      <a className="pill dark press" href={`mailto:${SITE.email}`}>{Icon.mail}{SITE.email}</a>
+      <a className="pill main press" href={`mailto:${SITE.email}`}>{Icon.mail}{SITE.email}</a>
       <a className="pill press" href={SITE.github} target="_blank" rel="noopener">{Icon.gh}GitHub</a>
     </div>
     <div className="fine"><span>© 2026 {SITE.name}</span><span>Designed and coded by me</span></div>
@@ -144,9 +144,10 @@ export function Case({slug, scrollTo}) {
       <Fade as="p" d={0.05} className="kind">{c.kind}</Fade>
       <h1><Words text={c.title} /></h1>
       <Fade as="p" d={0.12} className="lead">{c.lead}</Fade>
-      {(c.link || c.figma) && <Fade d={0.18} className="links-row">
-        {c.link && <a className="pill press live" href={c.link} target="_blank" rel="noopener">{c.linkLabel || 'Open the live store'}{Icon.out}</a>}
+      {(c.link || c.figma || c.siteMap) && <Fade d={0.18} className="links-row">
+        {c.link && <a className="pill main press live" href={c.link} target="_blank" rel="noopener">{c.linkLabel || 'Open the live store'}{Icon.out}</a>}
         {c.figma && <a className="pill press live" href={c.figma} target="_blank" rel="noopener">Open in Figma{Icon.out}</a>}
+        {c.siteMap && <a className="pill press live" href={c.siteMap} target="_blank" rel="noopener">Open the site map{Icon.out}</a>}
       </Fade>}
       <motion.div className="hero-wrap" initial={flew ? false : {opacity: 0, y: 20}} animate={{opacity: 1, y: 0}} transition={{duration: 0.5, ease: SOFT, delay: 0.12}}>
         <div className="hero" ref={hero} data-hero><Cover c={c} hero /><Shore tint={c.shore} eager /></div>
@@ -162,7 +163,7 @@ export function Case({slug, scrollTo}) {
     {(c.after || []).map((b) => (
       <Appear as="section" className="block wrap" key={b.h}>
         <h2>{b.h}</h2><p className="lead">{b.p}</p>
-        {b.link && <a className="pill press live" href={b.link} target="_blank" rel="noopener">{b.linkLabel}{Icon.out}</a>}
+        {b.link && <a className="pill main press live" href={b.link} target="_blank" rel="noopener">{b.linkLabel}{Icon.out}</a>}
         {b.m && <div className="figure"><Media m={b.m} alt={b.h} /></div>}
       </Appear>
     ))}
