@@ -175,11 +175,11 @@ const reedBanks = [
   [.046, .48, 4, .18, 54], [.045, .65, 5, -.05, 61],
 ];
 
-export function createReedsRenderer(canvas, banks = reedBanks) {
+export function createReedsRenderer(canvas) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
   const random = randomFrom(42);
-  const reeds = banks.flatMap(([x, y, count, lean, height]) => Array.from({length: count}, (_, index) => ({
+  const reeds = reedBanks.flatMap(([x, y, count, lean, height]) => Array.from({length: count}, (_, index) => ({
     x: x + (random() - .5) * .042, y: y + (random() - .5) * .026,
     length: height * (.54 + random() * .67), lean: lean + (index / count - .5) * .73,
     width: .7 + random() * 1.15, phase: random() * Math.PI * 2, swing: 2.8 + random() * 4.4,

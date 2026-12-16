@@ -8,7 +8,6 @@ import {Run} from './Run.jsx';
 import {land, inFlight, EASE, SOFT} from './flip.js';
 import OtterPond from './OtterPond.jsx';
 import {Shore, warm} from './Shore.jsx';
-import {FootShore} from './FootShore.jsx';
 
 const ALL = [...ORDER, ...MORE];
 
@@ -46,7 +45,6 @@ const Foot = () => (
       <a className="pill dark press" href={`mailto:${SITE.email}`}>{Icon.mail}{SITE.email}</a>
       <a className="pill press" href={SITE.github} target="_blank" rel="noopener">{Icon.gh}GitHub</a>
     </div>
-    <FootShore />
     <div className="fine"><span>© 2026 {SITE.name}</span><span>Designed and coded by me</span></div>
   </footer>
 );

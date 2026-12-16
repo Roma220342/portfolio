@@ -1,14 +1,2 @@
 /* the pond's material outside the pond (Shore.jsx) */
 .shore{position:absolute;z-index:-1;max-width:none;pointer-events:none}
-
-/* the end of the page: a still strip of the same water, reeds and an otter asleep on its back */
-.foot-shore{position:relative;isolation:isolate;height:clamp(140px,17vw,220px);margin-top:clamp(88px,12vh,136px);pointer-events:none}
-.foot-reeds{position:absolute;left:0;top:-48px;width:100%;height:calc(100% + 64px)}
-.foot-otter{position:absolute;left:68%;top:50%;width:clamp(76px,8vw,104px);height:auto;translate:-50% -50%;rotate:72deg;overflow:visible}
-.foot-otter>g{transform-origin:24px 24px;animation:foot-doze 5.5s ease-in-out infinite alternate}
-.foot-otter :is(.otter-paw,.otter-tail){animation:none}
-.foot-otter .otter-belly{opacity:.95}
-.foot-otter .otter-water-glaze{opacity:.36}
-@keyframes foot-doze{from{transform:translate(-.6px,.4px) rotate(-2.5deg)}to{transform:translate(.8px,-.4px) rotate(2.5deg)}}
-@media (prefers-reduced-motion:reduce){.foot-otter>g{animation:none}}
-
