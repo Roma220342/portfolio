@@ -10,7 +10,6 @@ export const SITE = {
   lead: 'I design apps, online stores and SaaS products. I use AI to build working prototypes, make illustrations and animate them.',
   experience: 'About 1.5 years of experience, at a design company and as a freelancer.',
   about: 'If people find your app, store or SaaS product hard to use, write to me and tell me where they get stuck.',
-  tools: 'Figma, Claude, ChatGPT, Higgsfield, Rive, Inkscape, Mobbin',
   email: 'diachuk20060@gmail.com',
   bridgeLanding: 'https://bridge-landing-delta.vercel.app', // put the Vercel URL here once the landing is deployed; the button shows up by itself
 };

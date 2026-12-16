@@ -42,7 +42,6 @@ const Foot = ({about}) => (
   <footer className="foot wrap" id="contact">
     <h2>Write to me</h2>
     {about && <p className="lead">{about}</p>}
-    {about && <p className="used">{SITE.tools}</p>}
     <div className="links">
       <a className="pill main press" href={`mailto:${SITE.email}`}>{Icon.mail}{SITE.email}</a>
     </div>
