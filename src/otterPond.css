@@ -5,7 +5,7 @@
   isolation: isolate;
   --pond-h: clamp(325px, 45vw, 550px);
   height: var(--pond-h);
-  margin-inline: calc(var(--pond-h) * -.0865); /* the soft edge takes this much, so the visible water lines up with the text */
+  margin-inline: max(var(--pond-h) * -.0865, var(--gut) * -1); /* the soft edge takes this much, so the visible water lines up with the text; never wider than the screen */
   overflow: hidden;
   cursor: pointer;
   touch-action: pan-y;
