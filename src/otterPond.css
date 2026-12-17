@@ -173,6 +173,18 @@
 .pond-tracks:hover { color: #2c463d; }
 .pond-tracks:disabled { cursor: default; opacity: .4; }
 
+.pond-control-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--pond-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.pond-fish-stone { --pond-glow: #ffdf8bc2; }
+.pond-tracks { --pond-glow: #e7f6d9c9; }
+.pond-fish-stone > svg, .pond-tracks > svg { position: relative; }
+
 @media (max-width: 600px) {
   .otter-pond-surface { --pond-h: clamp(272px, 77vw, 365px); }
   .otter-pond figcaption { margin-inline: 0; }
