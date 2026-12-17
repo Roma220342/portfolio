@@ -58,11 +58,11 @@ export const CASES = {
     title: 'Lady Di Bride',
     cover: {phone: 'lady-di-bride/browse'},
     shore: [241, 224, 220],
-    card: 'Client work. A working prototype for wholesale bridal orders, approved by the client.',
+    card: 'Client work. A new wholesale order flow for bridal boutiques.',
     lead: 'A wholesale app where bridal boutiques order many dresses in many sizes at once.',
     kind: 'Client work, iOS and Android',
-    intro: ['A working prototype, approved by the client', 'I redesigned how boutiques place a wholesale order and made a working prototype with Claude.'],
-    facts: [['My role', 'Research, redesign and prototype'], ['Status', 'Approved by the client, next stage in progress'], ['Tools', 'Claude, Mobbin']],
+    intro: ['A new wholesale order flow for boutiques', 'A redesign of how boutiques place a wholesale order in the LetID Bridge app, prototyped with AI.'],
+    facts: [['My role', 'Research, redesign and prototype'], ['Status', 'Next stage in progress'], ['Tools', 'Claude, ChatGPT, Mobbin']],
     steps: [
       {h: 'An app made for single shoppers', p: 'Boutiques order many dresses in many sizes, but the old app was built for one person shopping. Buyers wrote the order on paper, added each item separately and checked the cart against their notes. Many details still had to be agreed with a manager outside the app, so people used it less.', m: {phones: ['lady-di-bride/old-size', 'lady-di-bride/old-cart']}},
       {ba: 'lady-di-bride'},
@@ -76,7 +76,7 @@ export const CASES = {
     ],
     after: [
       {h: 'The whole order', p: 'From opening the collection to the confirmation, in one short video.', m: {promo: 'lady-di-bride'}},
-      {h: 'Designed with AI, tested on a phone', p: 'I designed it with Claude as a working prototype, then tested it as a buyer on an iPhone: collection, dress, order.'},
+      {h: 'Designed with AI, tested on a phone', p: 'I designed it with AI as a working prototype, then tested it as a buyer on an iPhone: collection, dress, order.'},
       {h: 'What’s next', p: 'Refine the terms and notifications with the client, who knows the boutiques best. Then talk to buyers and compare the time an order takes in the old and new app.'},
     ],
   },
