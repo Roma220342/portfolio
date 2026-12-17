@@ -37,7 +37,8 @@
 .otter-surface-grain { z-index: 6; }
 .otter-reeds { z-index: 7; }
 .pond-fish-stone, .pond-tracks { z-index: 8; }
-.otter-position:focus-within, .otter-position:has(.pond-dialogue) { z-index: 9; }
+.otter-surfaced { z-index: 7; }
+.otter-surfaced:has(.pond-dialogue) { z-index: 9; }
 
 .pond-stone {
   position: absolute;
@@ -67,7 +68,8 @@
 }
 
 .pond-otter svg { filter: blur(.34px); }
-.pond-otter svg > g { pointer-events: visiblePainted; }
+button.pond-otter svg > g { pointer-events: visiblePainted; }
+.pond-otter-face svg { filter: blur(.2px); }
 .otter-paw--front { opacity: .86; }
 .otter-paw--rear { opacity: .6; }
 .otter-tail { opacity: .68; }
@@ -120,10 +122,9 @@
 }
 
 .otter-belly { opacity: .25; transition: opacity .27s ease; }
-.otter--eating { transform-box: view-box; transform-origin: center; animation: pond-roll .34s ease-out; }
 .otter--eating .otter-belly { opacity: .95; }
 .otter-snack { animation: pond-nibble .28s ease-in-out infinite alternate; }
-[data-running="false"] :is(.otter-paw, .otter-tail, .otter-snack, .otter--eating) { animation-play-state: paused; }
+[data-running="false"] :is(.otter-paw, .otter-tail, .otter-snack) { animation-play-state: paused; }
 
 @keyframes pond-paddle {
   from { transform: rotate(-17deg) translateY(-.75px); }
@@ -133,12 +134,6 @@
 @keyframes pond-tail {
   from { transform: rotate(-9deg); }
   to { transform: rotate(15deg); }
-}
-
-@keyframes pond-roll {
-  0% { transform: rotate(-8deg); }
-  45% { transform: scaleX(.7) rotate(7deg); }
-  100% { transform: rotate(0); }
 }
 
 @keyframes pond-nibble { to { transform: translateY(-.55px); } }
@@ -218,6 +213,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .otter-pond :is(.otter-paw, .otter-tail, .otter-snack, .otter--eating) { animation: none; }
+  .otter-pond :is(.otter-paw, .otter-tail, .otter-snack) { animation: none; }
   .pond-control-glow::before { animation: none; }
 }

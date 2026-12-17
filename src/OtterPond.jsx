@@ -1,4 +1,4 @@
-import {useEffect, useId, useRef, useState} from 'react';
+import {Fragment, useEffect, useId, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {AnimatePresence, motion, useInView, useMotionValue, useReducedMotion} from 'motion/react';
 import {Fish, Otter, Stones, Tracks} from './pondArt.jsx';
@@ -310,25 +310,31 @@ export default function OtterPond() {
             </motion.div>
           </div>
         ))}
-        {otters.map(({id, visual}) => (
-          <motion.div key={id} data-otter={id} className="otter-position"
-            style={{x: visual.x, y: visual.y, opacity: visual.opacity}}>
-            <motion.button type="button" className="pond-otter" style={{rotate: visual.rotate, scale: visual.scale}}
-              aria-label="Listen to the otter" onPointerDown={event => event.stopPropagation()}
-              onClick={event => { event.stopPropagation(); speak(id); }}>
-              <svg width="86" height="86" viewBox="0 0 48 48" aria-hidden="true">
-                <Otter eating={eating.includes(id)} dark={id % 2 === 0} />
-              </svg>
-            </motion.button>
-            <AnimatePresence>
-              {speech?.id === id && (
-                <motion.p key={speech.key} className="pond-dialogue" lang="en" role="status"
-                  initial={reduceMotion ? false : {opacity: 0, y: 5}} animate={{opacity: 1, y: 0}}
-                  exit={{opacity: 0}} transition={{duration: reduceMotion ? 0 : .16}}>{speech.text}</motion.p>
-              )}
-            </AnimatePresence>
-          </motion.div>
-        ))}
+        {otters.map(({id, visual}) => {
+          const position = {x: visual.x, y: visual.y, opacity: visual.opacity};
+          const art = {eating: eating.includes(id), dark: id % 2 === 0, pose: visual.pose};
+          return <Fragment key={id}>
+            <motion.div data-otter={id} className="otter-position" style={position}>
+              <button type="button" className="pond-otter"
+                aria-label="Listen to the otter" onPointerDown={event => event.stopPropagation()}
+                onClick={event => { event.stopPropagation(); speak(id); }}>
+                <svg width="86" height="86" viewBox="0 0 48 48" aria-hidden="true"><Otter {...art} /></svg>
+              </button>
+            </motion.div>
+            <motion.div className="otter-position otter-surfaced" style={position}>
+              <div className="pond-otter pond-otter-face" aria-hidden="true">
+                <svg width="86" height="86" viewBox="0 0 48 48"><Otter {...art} headOnly /></svg>
+              </div>
+              <AnimatePresence>
+                {speech?.id === id && (
+                  <motion.p key={speech.key} className="pond-dialogue" lang="en" role="status"
+                    initial={reduceMotion ? false : {opacity: 0, y: 5}} animate={{opacity: 1, y: 0}}
+                    exit={{opacity: 0}} transition={{duration: reduceMotion ? 0 : .16}}>{speech.text}</motion.p>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          </Fragment>;
+        })}
         <canvas ref={reedsCanvas} className="otter-reeds" aria-hidden="true" />
         <motion.button type="button" className="pond-fish-stone" aria-label="Pick up the fish"
           aria-pressed={armed} title="Drag the fish or tap it and choose a spot in the water"

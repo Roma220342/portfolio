@@ -6,6 +6,8 @@ const chaseRange = .035;
 const maxOtters = 8;
 const maxFish = 8;
 const maxRipples = 28;
+const eatingDuration = 1.55;
+const rollDuration = .46;
 
 export function createPond() {
   const scene = {time: 0, width: 1, height: 1, nextId: 0, otters: [], fish: [], ripples: []};
@@ -25,8 +27,8 @@ export function addOtter(scene, x = .87, y = .78, angle = -2.82) {
     diveAt: scene.time + 5.5 + id % 3 * 2.7 + Math.random() * 2.3, dive: null,
     visual: {
       x: motionValue(x * scene.width), y: motionValue(y * scene.height),
-      rotate: motionValue(angle * 180 / Math.PI + 90),
-      opacity: motionValue(0), scale: motionValue(.92),
+      opacity: motionValue(0),
+      pose: motionValue({angle: angle * 180 / Math.PI + 90, scale: .92, width: 1, headTurn: 0}),
     },
   };
   scene.otters.push(otter);
@@ -119,7 +121,7 @@ export function stepPond(scene, dt, reduced, onCatch, onExpire, onEatingEnd) {
     let speed = 0;
     if (chase && !eating && depth < .2 && distance < Math.max(15, span * chaseRange)) {
       fish.splice(fish.indexOf(target), 1);
-      otter.eatUntil = time + 1.55;
+      otter.eatUntil = time + eatingDuration;
       addRipple(scene, target.x, target.y, .5);
       chooseWaypoint(scene, otter);
       onCatch(otter.id, target.id);
@@ -155,11 +157,21 @@ export function stepPond(scene, dt, reduced, onCatch, onExpire, onEatingEnd) {
 
     const fade = reduced ? 1 : clamp(age / .95, 0, 1);
     const eased = fade * fade * (3 - 2 * fade);
+    const remaining = otter.eatUntil - time;
+    const elapsed = eatingDuration - remaining;
+    const rollProgress = clamp(Math.min(elapsed, remaining) / rollDuration, 0, 1);
+    const roll = reduced || rollProgress === 1 ? 0 : Math.sin(Math.PI * rollProgress);
+    // Swap the face pose when the body is edge-on, on both the outward and return roll.
+    const faceUp = remaining > 0 && (reduced || rollProgress >= .5);
     otter.visual.x.set(otter.x * width);
     otter.visual.y.set(otter.y * height + depth * 5 + (reduced ? 0 : Math.sin(time * 2.1 + otter.phase) * 1.25));
-    otter.visual.rotate.set(otter.angle * 180 / Math.PI + 90);
     otter.visual.opacity.set(eased * (1 - depth * .96));
-    otter.visual.scale.set(.91 + .09 * eased - .16 * depth);
+    otter.visual.pose.set({
+      angle: otter.angle * 180 / Math.PI + 90 + (otter.id % 2 ? -16 : 16) * roll,
+      scale: .91 + .09 * eased - .16 * depth,
+      width: 1 - .62 * roll,
+      headTurn: faceUp ? 180 : 0,
+    });
   }
 }
 

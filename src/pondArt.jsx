@@ -1,8 +1,21 @@
-import {useId} from 'react';
+import {useId, useRef} from 'react';
 import {jsx, jsxs} from 'react/jsx-runtime';
+import {useMotionValueEvent} from 'motion/react';
 
-export function Otter({ eating, dark }) {
+// The centre of the head silhouette in the shared 48×48 sprite coordinates.
+const headRotation = angle => `rotate(${angle} 24 12.4)`;
+const bodyRotation = ({angle, scale, width}) =>
+  `translate(24 24) rotate(${angle}) scale(${width * scale} ${scale}) translate(-24 -24)`;
+
+export function Otter({ eating, dark, pose, headOnly = false }) {
   const gradient = useId();
+  const body = useRef(null);
+  const head = useRef(null);
+  const currentPose = pose.get();
+  useMotionValueEvent(pose, 'change', next => {
+    body.current?.setAttribute('transform', bodyRotation(next));
+    head.current?.setAttribute('transform', headRotation(next.headTurn));
+  });
   const fur = dark ? "#674b38" : "#8b664b";
   const wetFur = dark ? "#3f2d25" : "#594032";
   const paleFur = dark ? "#a88262" : "#c39a72";
@@ -17,6 +30,8 @@ export function Otter({ eating, dark }) {
   };
 
   return jsxs("g", {
+    ref: body,
+    transform: bodyRotation(currentPose),
     className: eating ? "otter otter--eating" : "otter",
     "data-otter": "",
     children: [
@@ -26,43 +41,51 @@ export function Otter({ eating, dark }) {
           jsx("stop", { offset: ".56", stopColor: fur }),
           jsx("stop", { offset: "1", stopColor: wetFur }),
         ] }),
-        jsxs("linearGradient", { id: `${gradient}-water`, x2: "0%", y2: "100%", children: [
+        !headOnly && jsxs("linearGradient", { id: `${gradient}-water`, x2: "0%", y2: "100%", children: [
           jsx("stop", { offset: "24%", stopColor: "#70a6ab", stopOpacity: 0 }),
           jsx("stop", { offset: "79%", stopColor: "#6a9ba5", stopOpacity: .32 }),
           jsx("stop", { offset: "100%", stopColor: "#3f7b90", stopOpacity: .61 }),
         ] }),
       ] }),
-      jsx("ellipse", { cx: 24, cy: 24, rx: 11.8, ry: 18, fill: "#244958", opacity: .19 }),
-      jsx("path", {
-        className: "otter-tail",
-        d: "M19 31Q19 40 12 44Q11 45.5 14 45Q25 42 27.5 33Z",
-        fill: wetFur, stroke: fur, strokeWidth: .5,
-      }),
-      paw("left", true), paw("right", true), paw("left"), paw("right"),
-      jsx("path", {
-        d: "M17 13C14 19 15 27 18 32C20 36 26 37 29 33C34 27 33 19 30 14Z",
-        fill: `url(#${gradient})`, stroke: wetFur, strokeWidth: .65,
-      }),
-      jsx("path", { className: "otter-belly", d: "M24 16C18 17 17 27 21 32Q24 35 27 31C31 26 30 17 24 16Z", fill: "#e2c29d" }),
-      jsx("path", { className: "otter-water-glaze", d: "M17 13C14 19 15 27 18 32C20 36 26 37 29 33C34 27 33 19 30 14Z", fill: `url(#${gradient}-water)` }),
-      jsx("path", {
-        className: "otter-waterline",
-        d: "M17.1 16.1Q13.5 19.9 14.7 25.2M15 27.3Q16.6 31.5 18.6 33.3M30.4 17.2Q33.6 21.9 32.2 26.4M31.8 28.6Q30.7 31 29.2 32.7",
-        fill: "none", stroke: "#d5f0ee", strokeWidth: .6, strokeLinecap: "round",
-      }),
-      jsx("circle", { cx: 17.6, cy: 15.1, r: 2.4, fill: wetFur }),
-      jsx("circle", { cx: 30.4, cy: 15.1, r: 2.4, fill: wetFur }),
-      jsx("path", { d: "M16.8 13Q17 8.6 21 7Q24 5.4 27 7Q31 8.6 31.2 13Q30 18 24 18.4Q18 18 16.8 13Z", fill: `url(#${gradient})`, stroke: wetFur, strokeWidth: .5 }),
-      jsx("path", { d: "M20 15.3Q22.8 17 26.1 15.5M22 7.9Q24.2 7.1 26.6 8.4", fill: "none", stroke: "#e0e9db", strokeWidth: .47, opacity: .52, strokeLinecap: "round" }),
-      jsx("path", { d: "M18.6 11.1Q19.6 8.3 24 8Q28.4 8.3 29.4 11.1Q27 12.9 24 11.8Q21 12.9 18.6 11.1Z", fill: "#dfb995" }),
-      jsx("path", { d: "M22.2 8.8Q24 8 25.8 8.8L24.7 10.2Q24 10.7 23.3 10.2Z", fill: "#352620" }),
-      jsx("circle", { cx: 19.6, cy: 13, r: .85, fill: "#2c231d" }),
-      jsx("circle", { cx: 28.4, cy: 13, r: .85, fill: "#2c231d" }),
-      jsx("path", {
-        d: "M20.6 10.5L15 8.7M20.5 11.7L14.6 11.5M27.4 10.5L33 8.7M27.5 11.7L33.4 11.5",
-        fill: "none", stroke: "#e9d4bd", strokeWidth: .42, strokeLinecap: "round",
-      }),
-      eating && jsxs("g", { className: "otter-snack", children: [
+      !headOnly && jsxs("g", { children: [
+        jsx("ellipse", { cx: 24, cy: 24, rx: 11.8, ry: 18, fill: "#244958", opacity: .19 }),
+        jsx("path", {
+          className: "otter-tail",
+          d: "M19 31Q19 40 12 44Q11 45.5 14 45Q25 42 27.5 33Z",
+          fill: wetFur, stroke: fur, strokeWidth: .5,
+        }),
+        paw("left", true), paw("right", true), paw("left"), paw("right"),
+        jsx("path", {
+          d: "M17 13C14 19 15 27 18 32C20 36 26 37 29 33C34 27 33 19 30 14Z",
+          fill: `url(#${gradient})`, stroke: wetFur, strokeWidth: .65,
+        }),
+        jsx("path", { className: "otter-belly", d: "M24 16C18 17 17 27 21 32Q24 35 27 31C31 26 30 17 24 16Z", fill: "#e2c29d" }),
+        jsx("path", { className: "otter-water-glaze", d: "M17 13C14 19 15 27 18 32C20 36 26 37 29 33C34 27 33 19 30 14Z", fill: `url(#${gradient}-water)` }),
+        jsx("path", {
+          className: "otter-waterline",
+          d: "M17.1 16.1Q13.5 19.9 14.7 25.2M15 27.3Q16.6 31.5 18.6 33.3M30.4 17.2Q33.6 21.9 32.2 26.4M31.8 28.6Q30.7 31 29.2 32.7",
+          fill: "none", stroke: "#d5f0ee", strokeWidth: .6, strokeLinecap: "round",
+        }),
+      ] }),
+      // Keep the original face shape as the hit area in the submerged copy.
+      jsxs("g", {
+        ref: head, className: "otter-head", opacity: headOnly ? 1 : 0,
+        transform: headRotation(currentPose.headTurn),
+        children: [
+        jsx("circle", { cx: 17.6, cy: 15.1, r: 2.4, fill: wetFur }),
+        jsx("circle", { cx: 30.4, cy: 15.1, r: 2.4, fill: wetFur }),
+        jsx("path", { d: "M16.8 13Q17 8.6 21 7Q24 5.4 27 7Q31 8.6 31.2 13Q30 18 24 18.4Q18 18 16.8 13Z", fill: `url(#${gradient})`, stroke: wetFur, strokeWidth: .5 }),
+        jsx("path", { d: "M20 15.3Q22.8 17 26.1 15.5M22 7.9Q24.2 7.1 26.6 8.4", fill: "none", stroke: "#e0e9db", strokeWidth: .47, opacity: .52, strokeLinecap: "round" }),
+        jsx("path", { d: "M18.6 11.1Q19.6 8.3 24 8Q28.4 8.3 29.4 11.1Q27 12.9 24 11.8Q21 12.9 18.6 11.1Z", fill: "#dfb995" }),
+        jsx("path", { d: "M22.2 8.8Q24 8 25.8 8.8L24.7 10.2Q24 10.7 23.3 10.2Z", fill: "#352620" }),
+        jsx("circle", { cx: 19.6, cy: 13, r: .85, fill: "#2c231d" }),
+        jsx("circle", { cx: 28.4, cy: 13, r: .85, fill: "#2c231d" }),
+        jsx("path", {
+          d: "M20.6 10.5L15 8.7M20.5 11.7L14.6 11.5M27.4 10.5L33 8.7M27.5 11.7L33.4 11.5",
+          fill: "none", stroke: "#e9d4bd", strokeWidth: .42, strokeLinecap: "round",
+        }),
+      ] }),
+      !headOnly && eating && jsxs("g", { className: "otter-snack", children: [
         jsx("ellipse", { cx: 24, cy: 18.8, rx: 6, ry: 2.7, fill: "#e3bd77", stroke: "#62533a", strokeWidth: .5 }),
         jsx("path", { d: "M27.9 18.8L32.4 16.9V20.6Z", fill: "#e3bd77", stroke: "#62533a", strokeWidth: .5 }),
         jsx("path", { d: "M15.5 20.9Q19 18.5 21 20.1M32.5 20.9Q29 18.5 27 20.1", fill: "none", stroke: wetFur, strokeWidth: 2.7, strokeLinecap: "round" }),
