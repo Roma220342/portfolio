@@ -40,7 +40,7 @@ export function Card({slug, big, label}) {
 
 const Foot = ({about}) => (
   <footer className="foot wrap" id="contact">
-    <h2>Write to me</h2>
+    <h2>Get in touch</h2>
     {about && <p className="lead">{about}</p>}
     <div className="links">
       <a className="pill main press" href={`mailto:${SITE.email}`}>{Icon.mail}{SITE.email}</a>
@@ -67,7 +67,7 @@ export function Home({from, homeY, scrollTo}) {
       <OtterPond />
     </section>
     <section className="work wrap" aria-labelledby="work-h">
-      <h2 id="work-h">Work</h2>
+      <h2 id="work-h">Selected work</h2>
       <div className="grid">{ORDER.map((s, i) => <Appear key={s} className={i ? 'cell' : 'cell big'} still={!!from} d={i && (i - 1) % 2 * 0.05}><Card slug={s} big={!i} /></Appear>)}</div>
     </section>
     <section className="more wrap" aria-labelledby="more-h">
