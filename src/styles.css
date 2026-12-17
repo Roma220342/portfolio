@@ -203,7 +203,7 @@ p{color:var(--mute);text-wrap:pretty}
 .figure .duo .phone{--ph:min(70vh,640px)}
 /* a promo: the case in 20 seconds, wide on desktop and upright on a phone (media.jsx) */
 .promo{width:min(1100px,100%)}
-.promo .scr{position:relative;aspect-ratio:var(--ar);border-radius:var(--r);overflow:hidden;background:var(--fill)}
+.promo .scr{position:relative;aspect-ratio:var(--ar);border-radius:var(--r);overflow:hidden;background:var(--bg)}
 
 /* gallery for game cases */
 .gallery{padding-top:var(--sec)}
