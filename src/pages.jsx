@@ -83,15 +83,16 @@ function Gallery({c}) {
   const strip = useRef(null);
   const anim = useRef(null), target = useRef(null);
   const [fits, setFits] = useState(false);
-  useLayoutEffect(() => { // all screens fit between the heading's edges (shrinking a little at most): no scrolling then
+  useLayoutEffect(() => { // all screens fit between the heading's edges (shrunk if need be): no scrolling then
     const el = strip.current;
     const fit = () => {
       el.style.removeProperty('--fit');
       const s = getComputedStyle(el), kids = [...el.children];
       const room = el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) - parseFloat(s.columnGap) * (kids.length - 1);
       const k = room / kids.reduce((w, n) => w + n.getBoundingClientRect().width, 0);
-      const ok = k >= 0.85;
-      if (ok && k < 1) el.style.setProperty('--fit', `${Math.floor(kids[0].offsetHeight * k)}px`);
+      const h = Math.floor(kids[0].offsetHeight * Math.min(k, 1));
+      const ok = k >= 1 || h >= 420; // smaller than this and the screens can't be read: scroll instead
+      if (ok && k < 1) el.style.setProperty('--fit', `${h}px`);
       if (ok) el.scrollLeft = 0;
       setFits(ok);
     };
