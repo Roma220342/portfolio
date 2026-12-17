@@ -6,7 +6,7 @@
   --pond-h: clamp(325px, 45vw, 550px);
   height: var(--pond-h);
   margin-inline: max(var(--pond-h) * -.0865, var(--gut) * -1); /* the soft edge takes this much, so the visible water lines up with the text; never wider than the screen */
-  overflow: hidden;
+  overflow: visible;
   cursor: pointer;
   touch-action: pan-y;
   user-select: none;
@@ -35,7 +35,7 @@
 .otter-position { z-index: 4; }
 .otter-ripples { z-index: 5; }
 .otter-surface-grain { z-index: 6; }
-.otter-reeds { z-index: 7; }
+.otter-reeds { bottom: auto; z-index: 7; }
 .pond-fish-stone, .pond-tracks { z-index: 8; }
 .otter-surfaced { z-index: 7; }
 .otter-surfaced:has(.pond-dialogue) { z-index: 9; }

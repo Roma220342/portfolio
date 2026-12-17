@@ -178,6 +178,7 @@ const reedBanks = [
 export function createReedsRenderer(canvas) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
+  const topBleed = 72, bottomBleed = 8;
   const random = randomFrom(42);
   const reeds = reedBanks.flatMap(([x, y, count, lean, height]) => Array.from({length: count}, (_, index) => ({
     x: x + (random() - .5) * .042, y: y + (random() - .5) * .026,
@@ -189,18 +190,23 @@ export function createReedsRenderer(canvas) {
   return {
     resize(width, height) {
       w = canvas.width = width;
-      h = canvas.height = height;
+      h = height;
+      canvas.height = height + topBleed + bottomBleed;
+      canvas.style.top = `-${topBleed}px`;
+      canvas.style.height = `${canvas.height}px`;
+      ctx.setTransform(1, 0, 0, 1, 0, topBleed);
       scale = Math.min(1.35, Math.max(.68, Math.min(width, height) / 370));
       lastFrame = -1;
     },
     draw(time, reduced) {
       if (lastFrame >= 0 && (reduced || time - lastFrame < .032)) return;
       lastFrame = time;
-      ctx.clearRect(0, 0, w, h);
+      ctx.clearRect(0, -topBleed, w, canvas.height);
       for (const reed of reeds) {
         const x = reed.x * w, y = reed.y * h, length = reed.length * scale;
         const swing = reduced ? 0 : Math.sin(time * 1.11 + reed.phase) * reed.swing;
-        const tip = x + Math.sin(reed.lean) * length + swing;
+        // Keep the silhouette inside the viewport when the pond spans its full width.
+        const tip = Math.max(5, Math.min(w - 5, x + Math.sin(reed.lean) * length + swing));
         const top = y - Math.cos(reed.lean) * length;
         const mid = x + (tip - x) * .27;
         const half = .54 * reed.width * scale;
