@@ -6,7 +6,7 @@
    Paths have no extension: videos are .mp4 with a .jpg poster, stills are .webp. */
 export const SITE = {
   name: 'Roman Diachuk',
-  title: 'Product designer',
+  title: 'Designer',
   lead: 'I design apps, online stores and SaaS products. I use AI to build working prototypes, make illustrations and animate them.',
   experience: 'About 1.5 years of experience, at a design company and as a freelancer.',
   about: 'If people find your app, store or SaaS product hard to use, write to me and tell me where they get stuck.',
