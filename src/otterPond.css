@@ -176,13 +176,34 @@
 .pond-control-glow {
   position: absolute;
   inset: -4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s ease-out;
+}
+
+.pond-control-glow[data-active="true"] { opacity: 1; }
+
+.pond-control-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, var(--pond-glow) 0%, transparent 70%);
-  pointer-events: none;
+  opacity: .38;
+  animation: pond-control-breathe 4.4s ease-in-out infinite;
+  animation-delay: var(--pond-glow-offset, 0s);
+}
+
+.pond-control-glow[data-active="false"]::before,
+.otter-pond-surface[data-running="false"] .pond-control-glow::before { animation-play-state: paused; }
+
+@keyframes pond-control-breathe {
+  0%, 47%, 100% { opacity: .38; }
+  22% { opacity: .74; }
 }
 
 .pond-fish-stone { --pond-glow: #ffdf8bc2; }
-.pond-tracks { --pond-glow: #e7f6d9c9; }
+.pond-tracks { --pond-glow: #e7f6d9c9; --pond-glow-offset: -2.2s; }
 .pond-fish-stone > svg, .pond-tracks > svg { position: relative; }
 
 @media (max-width: 600px) {
@@ -193,4 +214,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .otter-pond :is(.otter-paw, .otter-tail, .otter-snack, .otter--eating) { animation: none; }
+  .pond-control-glow::before { animation: none; }
 }

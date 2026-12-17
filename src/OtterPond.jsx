@@ -12,15 +12,6 @@ const lines = [
 ];
 let discoveredControls = {fish: false, tracks: false};
 
-function ControlGlow({visible, used, reduced, delay}) {
-  const show = visible && !used;
-  return <motion.span className="pond-control-glow" aria-hidden="true" initial={{opacity: 0}}
-    animate={{opacity: show ? (reduced ? .22 : [0, .76, .17, .54, .22]) : 0}}
-    transition={show && !reduced
-      ? {duration: 1.55, delay, times: [0, .24, .47, .72, 1], ease: 'easeInOut'}
-      : {duration: reduced ? 0 : .2}} />;
-}
-
 export default function OtterPond() {
   const instructionsId = useId();
   const surface = useRef(null);
@@ -40,10 +31,7 @@ export default function OtterPond() {
   const ghostY = useMotionValue(0);
   const reduceMotion = useReducedMotion();
   const [discovered, setDiscovered] = useState(discoveredControls);
-  const fishControl = useRef(null);
-  const tracksControl = useRef(null);
-  const fishInView = useInView(fishControl, {once: true, amount: .75});
-  const tracksInView = useInView(tracksControl, {once: true, amount: .75});
+  const cuesInView = useInView(surface, {once: true, amount: .55});
   const fishOrigin = useRef(null);
   const fishDrag = useRef(null);
   const skipFishClick = useRef(false);
@@ -342,20 +330,20 @@ export default function OtterPond() {
           </motion.div>
         ))}
         <canvas ref={reedsCanvas} className="otter-reeds" aria-hidden="true" />
-        <motion.button ref={fishControl} type="button" className="pond-fish-stone" aria-label="Pick up the fish"
+        <motion.button type="button" className="pond-fish-stone" aria-label="Pick up the fish"
           aria-pressed={armed} title="Drag the fish or tap it and choose a spot in the water"
           onPointerDown={event => { event.stopPropagation(); startFishDrag(event); }}
           onClick={event => { event.stopPropagation(); selectFish(event); }}
           whileTap={reduceMotion ? undefined : {scale: .94}}>
-          <ControlGlow visible={fishInView} used={discovered.fish} reduced={reduceMotion} delay={.28} />
+          <span className="pond-control-glow" aria-hidden="true" data-active={cuesInView && !discovered.fish} />
           <Fish size={25} />
         </motion.button>
-        <motion.button ref={tracksControl} type="button" className="pond-tracks" disabled={otters.length >= 8}
+        <motion.button type="button" className="pond-tracks" disabled={otters.length >= 8}
           aria-label="Add an otter" title={otters.length >= 8 ? 'The pond is full' : 'Add an otter'}
           onPointerDown={event => event.stopPropagation()}
           onClick={event => { event.stopPropagation(); inviteOtter(); }}
           whileTap={reduceMotion ? undefined : {scale: .94}}>
-          <ControlGlow visible={tracksInView} used={discovered.tracks} reduced={reduceMotion} delay={1.92} />
+          <span className="pond-control-glow" aria-hidden="true" data-active={cuesInView && !discovered.tracks} />
           <Tracks />
         </motion.button>
         {dragging && createPortal(
