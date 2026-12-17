@@ -16,7 +16,7 @@ function Seg({cur, set, opts}) {
 }
 
 /* one side: a single recording of all the steps, so nothing reloads when the step changes */
-function Side({side, label, k, desk, text, refEl}) {
+function Side({side, label, k, desk, text, refEl, on, toggle}) {
   return <figure className={`cmp-side ${side}`}>
     <figcaption>
       <b>{label}</b>
@@ -29,6 +29,7 @@ function Side({side, label, k, desk, text, refEl}) {
     {(() => {
       const screen = <div className="scr" style={{'--ar': desk ? 1.6 : PHONE_AR}}>
         <Film key={k} k={k} videoRef={refEl} src={url(k, 'mp4')} poster={url(k, 'jpg')} label={`${label}: screen recording`} />
+        <button type="button" className="vtap" onClick={toggle} aria-label={`${on ? 'Pause' : 'Play'} both recordings. ${label}: ${text}`} />
       </div>;
       return desk ? <div className="desk"><div className="bar"><i /><i /><i /></div>{screen}</div> : <div className="phone">{screen}</div>;
     })()}
@@ -100,8 +101,8 @@ export function BeforeAfter({slug}) {
   return <div className={`cmp${desk ? ' is-desk' : ''}${jump ? ' is-jump' : ''}`} ref={root}>
     {data.desktop && <Seg cur={dev} set={(d) => { setDev(d); setI(0); }} opts={[['mobile', 'Mobile'], ['desktop', 'Desktop']]} />}
     <div className="cmp-stage">
-      <Side side="before" label="Before" k={`${slug}/cmp-old-${desk ? 'd' : 'm'}`} desk={desk} text={set[i]?.was} refEl={before} />
-      <Side side="after" label="After" k={`${slug}/cmp-new-${desk ? 'd' : 'm'}`} desk={desk} text={set[i]?.now} refEl={after} />
+      <Side side="before" label="Before" k={`${slug}/cmp-old-${desk ? 'd' : 'm'}`} desk={desk} text={set[i]?.was} refEl={before} on={on} toggle={() => setOn((v) => !v)} />
+      <Side side="after" label="After" k={`${slug}/cmp-new-${desk ? 'd' : 'm'}`} desk={desk} text={set[i]?.now} refEl={after} on={on} toggle={() => setOn((v) => !v)} />
     </div>
     <ol className="cmp-steps" aria-label="Steps">
       {set.map((st, n) => <li key={dev + st.t}>

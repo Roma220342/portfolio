@@ -14,13 +14,15 @@ export const clipTime = new Map();
 
 /* Loads a little before it comes into view and plays only while it can be seen, so few clips run at once.
    With reduced motion it waits for a tap. */
-export function Video({k, eager = false}) {
+export function Video({k, eager = false, label = ''}) {
   const video = useRef(null), box = useRef(null), [paused, setPaused] = useState(true), still = calm();
+  const held = useRef(false), [linked, setLinked] = useState(true); // held: paused by the visitor; inside a link a tap opens the case instead
+  useEffect(() => setLinked(!!box.current.closest('a')), []);
   const load = () => { const v = video.current; if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = url(k, 'mp4'); const t = clipTime.get(k); if (t) v.currentTime = t; } };
   useEffect(() => {
     const v = video.current;
     let seen = false, timer = 0;
-    const play = () => { if (seen && !still && v.paused && !document.hidden) v.play().catch(() => {}); };
+    const play = () => { if (seen && !still && !held.current && v.paused && !document.hidden) v.play().catch(() => {}); };
     const on = () => setPaused(false);
     const off = () => { setPaused(true); if (seen && !still) { clearTimeout(timer); timer = setTimeout(play, 250); } }; // the browser paused it by itself: go on
     v.addEventListener('play', on); v.addEventListener('pause', off); v.addEventListener('canplay', play);
@@ -42,17 +44,20 @@ export function Video({k, eager = false}) {
   const toggle = (e) => {
     e.preventDefault(); e.stopPropagation();
     load(); const v = video.current;
+    held.current = !v.paused;
     if (v.paused) v.play().catch(() => {}); else v.pause();
   };
+  const name = `${paused ? 'Play' : 'Pause'} video${label ? `: ${label}` : ''}`;
   return <>
     <span className="film" ref={box} aria-hidden="true" />
     <Film k={k} videoRef={video} poster={url(k, 'jpg')} loop />
-    {still && <button type="button" className="vplay press" onClick={toggle} aria-label={paused ? 'Play video' : 'Pause video'}>{Icon[paused ? 'play' : 'pause']}</button>}
+    {still && <button type="button" className="vplay press" onClick={toggle} aria-label={name}>{Icon[paused ? 'play' : 'pause']}</button>}
+    {!still && !linked && <button type="button" className="vtap" onClick={toggle} aria-label={name} />}
   </>;
 }
 
 export function Shot({k, alt = '', eager}) {
-  if (isVid(k)) return <Video k={k} eager={eager} />;
+  if (isVid(k)) return <Video k={k} eager={eager} label={alt} />;
   const d = DIMS[k] || [];
   return <img src={url(k, 'webp')} alt={alt} width={d[0]} height={d[1]} loading={eager ? 'eager' : 'lazy'} decoding="async" />;
 }
@@ -67,17 +72,24 @@ export const Phone = ({k, alt, eager}) => {
   const tall = !isVid(k) && ar(k) < PHONE_AR * 0.9;
   return <div className="phone"><div className="scr" style={{'--ar': PHONE_AR}}>{tall ? <Top k={k} alt={alt} eager={eager} /> : <Shot k={k} alt={alt} eager={eager} />}</div></div>;
 };
+/* on a phone a desktop screen is too small to read, so a tap opens it whole */
+function Zoom({k, alt}) {
+  const q = '(max-width: 900px)', [narrow, setNarrow] = useState(() => matchMedia(q).matches);
+  useEffect(() => { const m = matchMedia(q), on = () => setNarrow(m.matches); m.addEventListener('change', on); return () => m.removeEventListener('change', on); }, []);
+  if (!narrow || isVid(k)) return null;
+  return <a className="zoom" href={url(k, 'webp')} target="_blank" rel="noopener" aria-label={`${alt || 'Screen'}, open full size`}><span>{Icon.out}</span></a>;
+}
 export const Desk = ({k, alt, eager}) => {
   const tall = !isVid(k) && ar(k, DESK_AR) < DESK_AR * 0.8;
-  return <div className="desk"><div className="bar"><i /><i /><i /></div><div className="scr" style={{'--ar': tall ? DESK_AR : ar(k, DESK_AR).toFixed(4)}}>{tall ? <Top k={k} alt={alt} eager={eager} /> : <Shot k={k} alt={alt} eager={eager} />}</div></div>;
+  return <div className="desk"><div className="bar"><i /><i /><i /></div><div className="scr" style={{'--ar': tall ? DESK_AR : ar(k, DESK_AR).toFixed(4)}}>{tall ? <Top k={k} alt={alt} eager={eager} /> : <Shot k={k} alt={alt} eager={eager} />}<Zoom k={k} alt={alt} /></div></div>;
 };
 
 /* the case in 20 seconds: a wide cut on desktop, an upright one on a phone */
-function Promo({slug}) {
+function Promo({slug, label}) {
   const q = '(max-width: 900px)', [up, setUp] = useState(() => matchMedia(q).matches);
   useEffect(() => { const m = matchMedia(q), on = () => setUp(m.matches); m.addEventListener('change', on); return () => m.removeEventListener('change', on); }, []);
   const k = `${slug}/promo${up ? '' : '-wide'}`;
-  return <div className="promo"><div className="scr" style={{'--ar': up ? 0.8 : 1.6}}><Video key={k} k={k} /></div></div>;
+  return <div className="promo"><div className="scr" style={{'--ar': up ? 0.8 : 1.6}}><Video key={k} k={k} label={label} /></div></div>;
 }
 
 export function Media({m, alt = '', eager}) {
@@ -88,7 +100,7 @@ export function Media({m, alt = '', eager}) {
   if (m.map) return ( // a big board: shown whole, opens full size on tap
     <a className="map" href={url(`${m.map}-full`, 'webp')} target="_blank" rel="noopener" aria-label={`${alt}, open full size`}><Shot k={m.map} alt={alt} eager={eager} /></a>
   );
-  if (m.promo) return <Promo slug={m.promo} />;
+  if (m.promo) return <Promo slug={m.promo} label={alt} />;
   if (m.duo) return <div className="duo"><Desk k={m.duo[0]} alt={alt} eager={eager} /><Phone k={m.duo[1]} alt={alt} eager={eager} /></div>;
   return null;
 }

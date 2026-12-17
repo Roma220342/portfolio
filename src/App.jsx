@@ -30,6 +30,9 @@ export default function App() {
     return () => { removeEventListener('hashchange', onHash); lenis?.destroy(); lenis = null; };
   }, []);
 
+  // a new page: hand the keyboard and screen readers its start, not the link that is gone
+  useEffect(() => { if (page.n) document.getElementById('main').focus({preventScroll: true}); }, [page.n]);
+
   return (
     <main id="main" tabIndex={-1}>
       {page.slug
