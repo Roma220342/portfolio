@@ -175,7 +175,7 @@
 
 .pond-control-glow {
   position: absolute;
-  inset: -4px;
+  inset: 4px 2px;
   pointer-events: none;
   opacity: 0;
   transition: opacity .2s ease-out;
@@ -188,8 +188,11 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, var(--pond-glow) 0%, transparent 70%);
-  opacity: .38;
+  border: 1.5px solid var(--pond-glow-edge);
+  background: radial-gradient(ellipse, transparent 24%, var(--pond-glow-fill) 85%);
+  box-shadow: 0 0 0 1px #263c3966, 0 0 5px var(--pond-glow-edge),
+    0 0 12px var(--pond-glow-fill), inset 0 0 5px var(--pond-glow-fill);
+  opacity: .58;
   animation: pond-control-breathe 4.4s ease-in-out infinite;
   animation-delay: var(--pond-glow-offset, 0s);
 }
@@ -198,13 +201,15 @@
 .otter-pond-surface[data-running="false"] .pond-control-glow::before { animation-play-state: paused; }
 
 @keyframes pond-control-breathe {
-  0%, 47%, 100% { opacity: .38; }
-  22% { opacity: .74; }
+  0%, 47%, 100% { opacity: .58; transform: scale(.94); }
+  22% { opacity: 1; transform: scale(1.08); }
 }
 
-.pond-fish-stone { --pond-glow: #ffdf8bc2; }
-.pond-tracks { --pond-glow: #e7f6d9c9; --pond-glow-offset: -2.2s; }
+.pond-fish-stone { --pond-glow-edge: #fff0b6; --pond-glow-fill: #f5d37499; }
+.pond-fish-stone .pond-control-glow { inset: 7px 1px; rotate: -15deg; }
+.pond-tracks { --pond-glow-edge: #f1ffdf; --pond-glow-fill: #d8f6bf99; --pond-glow-offset: -2.2s; }
 .pond-fish-stone > svg, .pond-tracks > svg { position: relative; }
+.pond-control-glow[data-active="true"] + svg { filter: drop-shadow(0 0 2px var(--pond-glow-edge)); }
 
 @media (max-width: 600px) {
   .otter-pond-surface { --pond-h: clamp(272px, 77vw, 365px); }
