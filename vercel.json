@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "portfolio-nu-dun-8pueqn7frn.vercel.app" }],
+      "destination": "https://portfolio-roma-45c6.vercel.app/$1",
+      "permanent": true
+    }
+  ]
+}
