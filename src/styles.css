@@ -207,9 +207,10 @@ p{color:var(--mute);text-wrap:pretty}
 
 /* gallery for game cases */
 .gallery{padding-top:var(--sec)}
-.gallery .strip{display:flex;gap:clamp(20px,2.4vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;padding:8px var(--gut) 64px;margin-inline:calc(50% - 50vw);scrollbar-width:none;overscroll-behavior-x:contain}
+.gallery .strip{display:flex;gap:clamp(20px,2.4vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;--edge:max(var(--gut),(100% - var(--wrap))/2);padding:8px var(--edge) 64px;scroll-padding-inline:var(--edge);scrollbar-width:none;overscroll-behavior-x:contain}
 .gallery .strip::-webkit-scrollbar{display:none}
-.gallery .phone{--ph:clamp(460px,64vh,620px);flex:none;scroll-snap-align:center}
+.gallery .phone{--ph:var(--fit,clamp(460px,64vh,620px));flex:none;scroll-snap-align:start}
+.gallery .strip.fits{justify-content:space-between;scroll-snap-type:none}
 .gallery .hint{text-align:center;font-size:var(--t-small);color:var(--soft)}
 
 /* before / after */
@@ -259,7 +260,7 @@ p{color:var(--mute);text-wrap:pretty}
   .hero{aspect-ratio:4/4.6}
   .figure .duo{flex-direction:column;align-items:center}
   .figure .duo .phone{--ph:min(56svh,460px)}
-  .gallery .phone{--ph:min(60svh,480px)}
+  .gallery .phone{--ph:var(--fit,min(60svh,480px))}
   .cover{text-align:left;align-items:flex-start}
   .cover .lead{margin-left:0}
   .cover .links-row{justify-content:flex-start}
@@ -288,9 +289,10 @@ p{color:var(--mute);text-wrap:pretty}
 /* gallery: heading, desktop shots with captions, arrows for mouse users */
 .gal-h{margin-bottom:clamp(32px,4vw,56px)}
 .gallery .shot{flex:none;width:min(900px,80vw);scroll-snap-align:start}
-.gallery:has(.shot) .strip{scroll-padding-inline:var(--gut)}
+
 .gallery .shot .desk{width:100%}
 .gallery .shot figcaption{margin-top:18px;padding-inline:8px;font-size:var(--t-small);color:var(--mute)}
+.gal-bar[hidden]{display:none}
 .gal-bar{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:-24px}
 .gal-nav{display:none;gap:8px}
 .gal-nav .go{width:44px;height:44px;border-radius:50%;background:var(--water);display:grid;place-items:center}

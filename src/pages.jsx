@@ -82,6 +82,23 @@ export function Home({from, homeY, scrollTo}) {
 function Gallery({c}) {
   const strip = useRef(null);
   const anim = useRef(null), target = useRef(null);
+  const [fits, setFits] = useState(false);
+  useLayoutEffect(() => { // all screens fit between the heading's edges (shrinking a little at most): no scrolling then
+    const el = strip.current;
+    const fit = () => {
+      el.style.removeProperty('--fit');
+      const s = getComputedStyle(el), kids = [...el.children];
+      const room = el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) - parseFloat(s.columnGap) * (kids.length - 1);
+      const k = room / kids.reduce((w, n) => w + n.getBoundingClientRect().width, 0);
+      const ok = k >= 0.85;
+      if (ok && k < 1) el.style.setProperty('--fit', `${Math.floor(kids[0].offsetHeight * k)}px`);
+      if (ok) el.scrollLeft = 0;
+      setFits(ok);
+    };
+    fit();
+    addEventListener('resize', fit);
+    return () => removeEventListener('resize', fit);
+  }, [c]);
   const go = (dir) => { // to the next or previous screen; quick taps keep counting from where the last one was heading
     const el = strip.current, pad = parseFloat(getComputedStyle(el).paddingLeft) || 0;
     const xs = [...el.children].map((n) => n.offsetLeft - el.offsetLeft - pad);
@@ -97,14 +114,14 @@ function Gallery({c}) {
     a.then(() => { if (anim.current === a) { anim.current = null; el.style.scrollSnapType = ''; } });
   };
   return (
-    <section className="gallery wrap" aria-label="Screens">
-      {c.galleryTitle && <Fade as="h2" className="gal-h">{c.galleryTitle}</Fade>}
-      <div className="strip" ref={strip} tabIndex={0}>
+    <section className="gallery" aria-label="Screens">
+      {c.galleryTitle && <Fade as="h2" className="gal-h wrap">{c.galleryTitle}</Fade>}
+      <div className={`strip${fits ? ' fits' : ''}`} ref={strip} tabIndex={fits ? -1 : 0}>
         {c.gallery.map((g) => typeof g === 'string'
           ? <Phone key={g} k={g} alt={`${c.title} screen`} />
           : <figure key={g.desk} className="shot"><Desk k={g.desk} alt={g.cap} /><figcaption>{g.cap}</figcaption></figure>)}
       </div>
-      <div className="gal-bar">
+      <div className="gal-bar wrap" hidden={fits}>
         <p className="hint">Scroll sideways to see all screens</p>
         <span className="gal-nav">
           <button type="button" className="go press" aria-label="Previous screens" onClick={() => go(-1)}>{Icon.left}</button>

@@ -105,8 +105,8 @@ export const CASES = {
     after: [
       {h: 'What changed for a buyer', p: 'Home, catalog, product and cart on the phone, the old screen first and then the new one.', m: {promo: 'shoestore'}},
       {h: 'Desktop and mobile', p: 'Both were designed in Figma and share one system.', m: {duo: ['shoestore/desk', 'shoestore/new-home']}},
+      {h: 'Launched on the real site', p: 'The store runs on Horoshop, a website builder. I set up the new design there myself and kept a backup, so any change could be undone.'},
       {h: 'After launch', p: 'The owner was fully satisfied. Later we worked on SEO and made the store load faster.'},
-      {h: 'Live in the store', p: 'The store runs on Horoshop, a site builder. I put the design live there myself, with a changelog and a backup for rollback.'},
     ],
     galleryTitle: 'More screens',
     gallery: [
